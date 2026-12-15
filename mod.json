@@ -1,9 +1,9 @@
 {
     "id": "mayo-inc.knockoff-wallpaper-engine",
     "name": "knockoff-wallpaper-engine",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "autor": "Mayo-inc",
-    "beschreibung": "Lebendige Hintergründe für AstrieOS. Dabei: der Puls-Visualizer mit schwebenden Dreiecken, Balken rund ums Logo und Kiai-Blitz im Takt, Beatmap-Hintergrund und eigener Name auf dem Logo. Einstellen: Symbol auf dem Desktop oder Alt+W.",
+    "beschreibung": "Lebendige Hintergründe für AstrieOS: der Puls-Visualizer (Dreiecke, Balken, Kiai-Blitz, Beatmap-Hintergrund) und Expressive (Material-Formen, die sich im Takt verwandeln, mit großer Uhr). Symbole auf dem Desktop, Alt+W = einstellen, Alt+Q = wechseln.",
     "sprache": "cpp",
     "einstieg": "mod.wasm",
     "erlaubnisse": ["hintergrund", "desktop"],

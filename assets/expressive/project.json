@@ -1,0 +1,662 @@
+{
+ "title": "Expressive",
+ "type": "web",
+ "file": "index.html",
+ "preview": "vorschau.jpg",
+ "general": {
+  "localization": {
+   "de-de": {
+    "ui_ex_g_farben": "Farben",
+    "ui_ex_farben": "Grundfarbe",
+    "ui_ex_farben_material": "Material You",
+    "ui_ex_farben_bild": "Aus dem Bild zum Lied",
+    "ui_ex_farben_eigen": "Eigene Farbe",
+    "ui_ex_farbe": "Eigene Farbe",
+    "ui_ex_palette": "Palette",
+    "ui_ex_palette_ausdruck": "Ausdrucksstark",
+    "ui_ex_palette_lebendig": "Lebendig",
+    "ui_ex_palette_ruhig": "Ruhig",
+    "ui_ex_palette_ton": "Ein Farbton",
+    "ui_ex_palette_regenbogen": "Regenbogen",
+    "ui_ex_palette_obst": "Obstsalat",
+    "ui_ex_palette_grau": "Grau",
+    "ui_ex_modus": "Hell oder dunkel",
+    "ui_ex_modus_dunkel": "Dunkel",
+    "ui_ex_modus_hell": "Hell",
+    "ui_ex_modus_zeit": "Nach Uhrzeit",
+    "ui_ex_saettigung": "Sättigung",
+    "ui_ex_grund": "Hintergrund",
+    "ui_ex_grund_flaeche": "Dezent",
+    "ui_ex_grund_farbig": "Farbig",
+    "ui_ex_grund_schwarz": "Schwarz / Weiß",
+    "ui_ex_g_formen": "Formen",
+    "ui_ex_anordnung": "Anordnung",
+    "ui_ex_anordnung_schwebend": "Schwebend",
+    "ui_ex_anordnung_riesig": "Riesig in der Mitte",
+    "ui_ex_anordnung_muster": "Muster",
+    "ui_ex_anordnung_zwiebel": "Zwiebel",
+    "ui_ex_anordnung_regen": "Regen",
+    "ui_ex_formen": "Welche Formen",
+    "ui_ex_formen_gemischt": "Alle gemischt",
+    "ui_ex_formen_cookies": "Cookies",
+    "ui_ex_formen_blumen": "Blumen und Herzen",
+    "ui_ex_formen_kantig": "Kantig",
+    "ui_ex_formen_strahlen": "Sonnen",
+    "ui_ex_formen_rund": "Rund",
+    "ui_ex_formen_herzen": "Nur Herzen",
+    "ui_ex_anzahl": "Anzahl",
+    "ui_ex_groesse": "Größe",
+    "ui_ex_fuellung": "Füllung",
+    "ui_ex_fuellung_gemischt": "Gemischt",
+    "ui_ex_fuellung_voll": "Gefüllt",
+    "ui_ex_fuellung_umriss": "Umriss",
+    "ui_ex_fuellung_gestreift": "Gestreift",
+    "ui_ex_fuellung_verlauf": "Verlauf",
+    "ui_ex_linie": "Linien-Dicke",
+    "ui_ex_deckung": "Deckkraft",
+    "ui_ex_g_bewegung": "Bewegung",
+    "ui_ex_wechsel": "Formen verwandeln sich",
+    "ui_ex_wechsel_beides": "Im Takt, sonst nach Zeit",
+    "ui_ex_wechsel_takt": "Nur im Takt",
+    "ui_ex_wechsel_zeit": "Nur nach Zeit",
+    "ui_ex_wechsel_nie": "Nie",
+    "ui_ex_dauer": "Alle … Sekunden",
+    "ui_ex_federung": "Federung",
+    "ui_ex_tempo": "Tempo",
+    "ui_ex_drehen": "Drehen",
+    "ui_ex_maus": "Formen weichen der Maus aus",
+    "ui_ex_klick": "Klick verwandelt Formen",
+    "ui_ex_g_musik": "Musik",
+    "ui_ex_musik": "Reaktion auf Musik",
+    "ui_ex_puls": "Puls im Takt",
+    "ui_ex_kiai": "Mehr Bewegung bei Kiai",
+    "ui_ex_karte": "Musik-Karte zeigen",
+    "ui_ex_kartenort": "Karte",
+    "ui_ex_kartenort_unten": "Unten",
+    "ui_ex_kartenort_oben": "Oben",
+    "ui_ex_g_uhr": "Uhr",
+    "ui_ex_uhr": "Uhr",
+    "ui_ex_uhr_gross": "Groß, zwei Zeilen",
+    "ui_ex_uhr_zeile": "Eine Zeile",
+    "ui_ex_uhr_klein": "Klein",
+    "ui_ex_uhr_aus": "Aus",
+    "ui_ex_uhrort": "Platz",
+    "ui_ex_uhrort_mitte": "Mitte",
+    "ui_ex_uhrort_links": "Links",
+    "ui_ex_uhrort_rechts": "Rechts",
+    "ui_ex_uhrort_oben": "Oben",
+    "ui_ex_uhrort_unten": "Unten",
+    "ui_ex_uhrort_links-unten": "Links unten",
+    "ui_ex_uhrort_rechts-unten": "Rechts unten",
+    "ui_ex_uhrort_rechts-oben": "Rechts oben",
+    "ui_ex_uhrgroesse": "Uhr-Größe",
+    "ui_ex_uhrform": "Form hinter der Uhr",
+    "ui_ex_uhr24": "24 Stunden",
+    "ui_ex_datum": "Datum zeigen"
+   },
+   "en-us": {
+    "ui_ex_g_farben": "Colors",
+    "ui_ex_farben": "Base color",
+    "ui_ex_farben_material": "Material You",
+    "ui_ex_farben_bild": "From the song image",
+    "ui_ex_farben_eigen": "Custom color",
+    "ui_ex_farbe": "Custom color",
+    "ui_ex_palette": "Palette",
+    "ui_ex_palette_ausdruck": "Expressive",
+    "ui_ex_palette_lebendig": "Vibrant",
+    "ui_ex_palette_ruhig": "Calm",
+    "ui_ex_palette_ton": "Tonal",
+    "ui_ex_palette_regenbogen": "Rainbow",
+    "ui_ex_palette_obst": "Fruit salad",
+    "ui_ex_palette_grau": "Monochrome",
+    "ui_ex_modus": "Light or dark",
+    "ui_ex_modus_dunkel": "Dark",
+    "ui_ex_modus_hell": "Light",
+    "ui_ex_modus_zeit": "By time of day",
+    "ui_ex_saettigung": "Saturation",
+    "ui_ex_grund": "Background",
+    "ui_ex_grund_flaeche": "Subtle",
+    "ui_ex_grund_farbig": "Colorful",
+    "ui_ex_grund_schwarz": "Black / white",
+    "ui_ex_g_formen": "Shapes",
+    "ui_ex_anordnung": "Layout",
+    "ui_ex_anordnung_schwebend": "Floating",
+    "ui_ex_anordnung_riesig": "Giant in the center",
+    "ui_ex_anordnung_muster": "Pattern",
+    "ui_ex_anordnung_zwiebel": "Onion",
+    "ui_ex_anordnung_regen": "Rain",
+    "ui_ex_formen": "Which shapes",
+    "ui_ex_formen_gemischt": "All mixed",
+    "ui_ex_formen_cookies": "Cookies",
+    "ui_ex_formen_blumen": "Flowers and hearts",
+    "ui_ex_formen_kantig": "Angular",
+    "ui_ex_formen_strahlen": "Suns",
+    "ui_ex_formen_rund": "Round",
+    "ui_ex_formen_herzen": "Hearts only",
+    "ui_ex_anzahl": "Amount",
+    "ui_ex_groesse": "Size",
+    "ui_ex_fuellung": "Fill",
+    "ui_ex_fuellung_gemischt": "Mixed",
+    "ui_ex_fuellung_voll": "Solid",
+    "ui_ex_fuellung_umriss": "Outline",
+    "ui_ex_fuellung_gestreift": "Striped",
+    "ui_ex_fuellung_verlauf": "Gradient",
+    "ui_ex_linie": "Line width",
+    "ui_ex_deckung": "Opacity",
+    "ui_ex_g_bewegung": "Motion",
+    "ui_ex_wechsel": "Shapes morph",
+    "ui_ex_wechsel_beides": "With the beat, else by time",
+    "ui_ex_wechsel_takt": "With the beat only",
+    "ui_ex_wechsel_zeit": "By time only",
+    "ui_ex_wechsel_nie": "Never",
+    "ui_ex_dauer": "Every … seconds",
+    "ui_ex_federung": "Bounciness",
+    "ui_ex_tempo": "Speed",
+    "ui_ex_drehen": "Rotation",
+    "ui_ex_maus": "Shapes avoid the mouse",
+    "ui_ex_klick": "Click morphs shapes",
+    "ui_ex_g_musik": "Music",
+    "ui_ex_musik": "Music reaction",
+    "ui_ex_puls": "Beat pulse",
+    "ui_ex_kiai": "More motion during kiai",
+    "ui_ex_karte": "Show music card",
+    "ui_ex_kartenort": "Card",
+    "ui_ex_kartenort_unten": "Bottom",
+    "ui_ex_kartenort_oben": "Top",
+    "ui_ex_g_uhr": "Clock",
+    "ui_ex_uhr": "Clock",
+    "ui_ex_uhr_gross": "Big, two lines",
+    "ui_ex_uhr_zeile": "One line",
+    "ui_ex_uhr_klein": "Small",
+    "ui_ex_uhr_aus": "Off",
+    "ui_ex_uhrort": "Position",
+    "ui_ex_uhrort_mitte": "Center",
+    "ui_ex_uhrort_links": "Left",
+    "ui_ex_uhrort_rechts": "Right",
+    "ui_ex_uhrort_oben": "Top",
+    "ui_ex_uhrort_unten": "Bottom",
+    "ui_ex_uhrort_links-unten": "Bottom left",
+    "ui_ex_uhrort_rechts-unten": "Bottom right",
+    "ui_ex_uhrort_rechts-oben": "Top right",
+    "ui_ex_uhrgroesse": "Clock size",
+    "ui_ex_uhrform": "Shape behind the clock",
+    "ui_ex_uhr24": "24-hour",
+    "ui_ex_datum": "Show date"
+   }
+  },
+  "properties": {
+   "g_farben": {
+    "order": 1,
+    "text": "ui_ex_g_farben",
+    "type": "group"
+   },
+   "farben": {
+    "order": 2,
+    "text": "ui_ex_farben",
+    "type": "combo",
+    "value": "material",
+    "options": [
+     {
+      "label": "ui_ex_farben_material",
+      "value": "material"
+     },
+     {
+      "label": "ui_ex_farben_bild",
+      "value": "bild"
+     },
+     {
+      "label": "ui_ex_farben_eigen",
+      "value": "eigen"
+     }
+    ]
+   },
+   "farbe": {
+    "order": 3,
+    "text": "ui_ex_farbe",
+    "type": "color",
+    "value": "0.44 0.36 0.85",
+    "condition": "farben.value == 'eigen'"
+   },
+   "palette": {
+    "order": 4,
+    "text": "ui_ex_palette",
+    "type": "combo",
+    "value": "ausdruck",
+    "options": [
+     {
+      "label": "ui_ex_palette_ausdruck",
+      "value": "ausdruck"
+     },
+     {
+      "label": "ui_ex_palette_lebendig",
+      "value": "lebendig"
+     },
+     {
+      "label": "ui_ex_palette_ruhig",
+      "value": "ruhig"
+     },
+     {
+      "label": "ui_ex_palette_ton",
+      "value": "ton"
+     },
+     {
+      "label": "ui_ex_palette_regenbogen",
+      "value": "regenbogen"
+     },
+     {
+      "label": "ui_ex_palette_obst",
+      "value": "obst"
+     },
+     {
+      "label": "ui_ex_palette_grau",
+      "value": "grau"
+     }
+    ]
+   },
+   "modus": {
+    "order": 5,
+    "text": "ui_ex_modus",
+    "type": "combo",
+    "value": "dunkel",
+    "options": [
+     {
+      "label": "ui_ex_modus_dunkel",
+      "value": "dunkel"
+     },
+     {
+      "label": "ui_ex_modus_hell",
+      "value": "hell"
+     },
+     {
+      "label": "ui_ex_modus_zeit",
+      "value": "zeit"
+     }
+    ]
+   },
+   "saettigung": {
+    "order": 6,
+    "text": "ui_ex_saettigung",
+    "type": "slider",
+    "min": 0,
+    "max": 160,
+    "value": 100
+   },
+   "grund": {
+    "order": 7,
+    "text": "ui_ex_grund",
+    "type": "combo",
+    "value": "flaeche",
+    "options": [
+     {
+      "label": "ui_ex_grund_flaeche",
+      "value": "flaeche"
+     },
+     {
+      "label": "ui_ex_grund_farbig",
+      "value": "farbig"
+     },
+     {
+      "label": "ui_ex_grund_schwarz",
+      "value": "schwarz"
+     }
+    ]
+   },
+   "g_formen": {
+    "order": 8,
+    "text": "ui_ex_g_formen",
+    "type": "group"
+   },
+   "anordnung": {
+    "order": 9,
+    "text": "ui_ex_anordnung",
+    "type": "combo",
+    "value": "schwebend",
+    "options": [
+     {
+      "label": "ui_ex_anordnung_schwebend",
+      "value": "schwebend"
+     },
+     {
+      "label": "ui_ex_anordnung_riesig",
+      "value": "riesig"
+     },
+     {
+      "label": "ui_ex_anordnung_muster",
+      "value": "muster"
+     },
+     {
+      "label": "ui_ex_anordnung_zwiebel",
+      "value": "zwiebel"
+     },
+     {
+      "label": "ui_ex_anordnung_regen",
+      "value": "regen"
+     }
+    ]
+   },
+   "formen": {
+    "order": 10,
+    "text": "ui_ex_formen",
+    "type": "combo",
+    "value": "gemischt",
+    "options": [
+     {
+      "label": "ui_ex_formen_gemischt",
+      "value": "gemischt"
+     },
+     {
+      "label": "ui_ex_formen_cookies",
+      "value": "cookies"
+     },
+     {
+      "label": "ui_ex_formen_blumen",
+      "value": "blumen"
+     },
+     {
+      "label": "ui_ex_formen_kantig",
+      "value": "kantig"
+     },
+     {
+      "label": "ui_ex_formen_strahlen",
+      "value": "strahlen"
+     },
+     {
+      "label": "ui_ex_formen_rund",
+      "value": "rund"
+     },
+     {
+      "label": "ui_ex_formen_herzen",
+      "value": "herzen"
+     }
+    ]
+   },
+   "anzahl": {
+    "order": 11,
+    "text": "ui_ex_anzahl",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 45
+   },
+   "groesse": {
+    "order": 12,
+    "text": "ui_ex_groesse",
+    "type": "slider",
+    "min": 40,
+    "max": 200,
+    "value": 100
+   },
+   "fuellung": {
+    "order": 13,
+    "text": "ui_ex_fuellung",
+    "type": "combo",
+    "value": "gemischt",
+    "options": [
+     {
+      "label": "ui_ex_fuellung_gemischt",
+      "value": "gemischt"
+     },
+     {
+      "label": "ui_ex_fuellung_voll",
+      "value": "voll"
+     },
+     {
+      "label": "ui_ex_fuellung_umriss",
+      "value": "umriss"
+     },
+     {
+      "label": "ui_ex_fuellung_gestreift",
+      "value": "gestreift"
+     },
+     {
+      "label": "ui_ex_fuellung_verlauf",
+      "value": "verlauf"
+     }
+    ]
+   },
+   "linie": {
+    "order": 14,
+    "text": "ui_ex_linie",
+    "type": "slider",
+    "min": 30,
+    "max": 300,
+    "value": 100,
+    "condition": "fuellung.value != 'voll' && fuellung.value != 'verlauf'"
+   },
+   "deckung": {
+    "order": 15,
+    "text": "ui_ex_deckung",
+    "type": "slider",
+    "min": 10,
+    "max": 100,
+    "value": 100
+   },
+   "g_bewegung": {
+    "order": 16,
+    "text": "ui_ex_g_bewegung",
+    "type": "group"
+   },
+   "wechsel": {
+    "order": 17,
+    "text": "ui_ex_wechsel",
+    "type": "combo",
+    "value": "beides",
+    "options": [
+     {
+      "label": "ui_ex_wechsel_beides",
+      "value": "beides"
+     },
+     {
+      "label": "ui_ex_wechsel_takt",
+      "value": "takt"
+     },
+     {
+      "label": "ui_ex_wechsel_zeit",
+      "value": "zeit"
+     },
+     {
+      "label": "ui_ex_wechsel_nie",
+      "value": "nie"
+     }
+    ]
+   },
+   "dauer": {
+    "order": 18,
+    "text": "ui_ex_dauer",
+    "type": "slider",
+    "min": 2,
+    "max": 60,
+    "value": 6,
+    "condition": "wechsel.value == 'beides' || wechsel.value == 'zeit'"
+   },
+   "federung": {
+    "order": 19,
+    "text": "ui_ex_federung",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 60
+   },
+   "tempo": {
+    "order": 20,
+    "text": "ui_ex_tempo",
+    "type": "slider",
+    "min": 0,
+    "max": 300,
+    "value": 100
+   },
+   "drehen": {
+    "order": 21,
+    "text": "ui_ex_drehen",
+    "type": "slider",
+    "min": 0,
+    "max": 300,
+    "value": 100
+   },
+   "maus": {
+    "order": 22,
+    "text": "ui_ex_maus",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 60
+   },
+   "klick": {
+    "order": 23,
+    "text": "ui_ex_klick",
+    "type": "bool",
+    "value": true
+   },
+   "g_musik": {
+    "order": 24,
+    "text": "ui_ex_g_musik",
+    "type": "group"
+   },
+   "musik": {
+    "order": 25,
+    "text": "ui_ex_musik",
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "value": 100
+   },
+   "puls": {
+    "order": 26,
+    "text": "ui_ex_puls",
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "value": 100
+   },
+   "kiai": {
+    "order": 27,
+    "text": "ui_ex_kiai",
+    "type": "bool",
+    "value": true
+   },
+   "karte": {
+    "order": 28,
+    "text": "ui_ex_karte",
+    "type": "bool",
+    "value": true
+   },
+   "kartenort": {
+    "order": 29,
+    "text": "ui_ex_kartenort",
+    "type": "combo",
+    "value": "unten",
+    "options": [
+     {
+      "label": "ui_ex_kartenort_unten",
+      "value": "unten"
+     },
+     {
+      "label": "ui_ex_kartenort_oben",
+      "value": "oben"
+     }
+    ],
+    "condition": "karte.value"
+   },
+   "g_uhr": {
+    "order": 30,
+    "text": "ui_ex_g_uhr",
+    "type": "group"
+   },
+   "uhr": {
+    "order": 31,
+    "text": "ui_ex_uhr",
+    "type": "combo",
+    "value": "gross",
+    "options": [
+     {
+      "label": "ui_ex_uhr_gross",
+      "value": "gross"
+     },
+     {
+      "label": "ui_ex_uhr_zeile",
+      "value": "zeile"
+     },
+     {
+      "label": "ui_ex_uhr_klein",
+      "value": "klein"
+     },
+     {
+      "label": "ui_ex_uhr_aus",
+      "value": "aus"
+     }
+    ]
+   },
+   "uhrort": {
+    "order": 32,
+    "text": "ui_ex_uhrort",
+    "type": "combo",
+    "value": "mitte",
+    "options": [
+     {
+      "label": "ui_ex_uhrort_mitte",
+      "value": "mitte"
+     },
+     {
+      "label": "ui_ex_uhrort_links",
+      "value": "links"
+     },
+     {
+      "label": "ui_ex_uhrort_rechts",
+      "value": "rechts"
+     },
+     {
+      "label": "ui_ex_uhrort_oben",
+      "value": "oben"
+     },
+     {
+      "label": "ui_ex_uhrort_unten",
+      "value": "unten"
+     },
+     {
+      "label": "ui_ex_uhrort_links-unten",
+      "value": "links-unten"
+     },
+     {
+      "label": "ui_ex_uhrort_rechts-unten",
+      "value": "rechts-unten"
+     },
+     {
+      "label": "ui_ex_uhrort_rechts-oben",
+      "value": "rechts-oben"
+     }
+    ],
+    "condition": "uhr.value != 'aus'"
+   },
+   "uhrgroesse": {
+    "order": 33,
+    "text": "ui_ex_uhrgroesse",
+    "type": "slider",
+    "min": 40,
+    "max": 180,
+    "value": 100,
+    "condition": "uhr.value != 'aus'"
+   },
+   "uhrform": {
+    "order": 34,
+    "text": "ui_ex_uhrform",
+    "type": "bool",
+    "value": true,
+    "condition": "uhr.value != 'aus' && uhr.value != 'klein'"
+   },
+   "uhr24": {
+    "order": 35,
+    "text": "ui_ex_uhr24",
+    "type": "bool",
+    "value": true,
+    "condition": "uhr.value != 'aus'"
+   },
+   "datum": {
+    "order": 36,
+    "text": "ui_ex_datum",
+    "type": "bool",
+    "value": true,
+    "condition": "uhr.value != 'aus'"
+   }
+  }
+ }
+}

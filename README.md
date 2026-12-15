@@ -4,11 +4,12 @@ Lebendige Hintergründe für [AstrieOS](https://github.com/Mayo-inc/AstrieOS-re-
 
 ## Ausprobieren
 
-1. `build/mod-paket/knockoff-wallpaper-engine.zip` nehmen (oder selbst bauen, siehe unten).
+1. `knockoff-wallpaper-engine.zip` aus dem [neuesten Release](https://github.com/Mayo-inc/wallpaper-engine-knockoff/releases/latest) laden (oder selbst bauen, siehe unten).
 2. In AstrieOS: **Einstellungen → Modding → Mod installieren**.
 3. Im Mediaplayer ein Lied starten. Mit einer osu!-Beatmap ist der Takt genau, und bei Kiai blitzt es.
 
-Einstellen: Symbol **Visualizer** auf dem Desktop oder **Alt+W**.
+Auf dem Desktop liegt für jedes Wallpaper ein Symbol: Der erste Klick zeigt es, der nächste öffnet die Einstellungen.
+**Alt+W** öffnet die Einstellungen, **Alt+Q** wechselt zum nächsten. Die Mod merkt sich, welches zuletzt lief.
 
 ## Dabei
 
@@ -20,7 +21,11 @@ rundherum schlagen Balken aus. Bei Kiai blitzt es auf den Beats weiß, höchsten
 - **Dreiecke:** gefüllt, als Umriss oder gemischt. Oben blenden sie weich aus.
 - **Logo:** das Astrie-A oder ein eigener Name mit bis zu vier Wörtern: Schrift, Anordnung (auch im Kreis), Farbe, Effekt und mehr.
 
-Alle Regler stehen in `assets/puls-visualizer/project.json`.
+**Expressive** (`assets/expressive`), im Stil von Material 3 Expressive: Formen wie Cookie, Blume, Sonne und Herz verwandeln sich mit Federung
+ineinander, im Takt oder nach Zeit. Fünf Anordnungen, sieben Paletten aus der Material-You-Farbe (oder dem Bild zum Lied), hell und dunkel,
+große Uhr und eine Musik-Karte mit welligem Fortschritt.
+
+Alle Regler stehen in der `project.json` des Wallpapers.
 
 Mit osu! oder ppy hat diese Mod nichts zu tun. Code und Logo sind eigene.
 
@@ -34,7 +39,8 @@ Braucht Emscripten, Podman oder Docker. Nur am Wallpaper gearbeitet? Auch dann n
 
 | Ordner | Inhalt |
 |---|---|
-| `src/main.cpp` | die Mod: startet das Wallpaper, Symbol, Tastenkürzel |
-| `assets/puls-visualizer/` | das Wallpaper (Canvas, JavaScript) und seine Regler (`project.json`) |
+| `src/main.cpp` | die Mod: startet und wechselt Wallpaper, Symbole, Tastenkürzel. Neue Wallpaper in der Liste `WALLPAPER` eintragen |
+| `assets/puls-visualizer/`, `assets/expressive/` | die Wallpaper (Canvas, JavaScript) und ihre Regler (`project.json`) |
+| `assets/expressive/schrift/` | Google Sans, SIL Open Font License (`OFL.txt`) |
 | `sdk/astrie.hpp` | Astrie-SDK für C++, Kopie aus AstrieOS |
 | `hallo-cpp/` | Beispiel-Mod aus AstrieOS, gehört nicht zum Paket |
