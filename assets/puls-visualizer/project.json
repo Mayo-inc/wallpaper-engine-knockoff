@@ -1,0 +1,634 @@
+{
+ "title": "Puls-Visualizer",
+ "type": "web",
+ "file": "index.html",
+ "preview": "vorschau.jpg",
+ "general": {
+  "localization": {
+   "de-de": {
+    "ui_pv_g_farben": "Farben und Hintergrund",
+    "ui_pv_farben": "Farben",
+    "ui_pv_farben_material": "Material You",
+    "ui_pv_farben_bild": "Aus dem Bild zum Lied",
+    "ui_pv_farben_rosa": "Rosa",
+    "ui_pv_farben_eigen": "Eigene Farbe",
+    "ui_pv_farbe": "Eigene Farbe",
+    "ui_pv_bild": "Bild zum Lied",
+    "ui_pv_bild_beides": "Beatmap-Hintergrund oder Cover",
+    "ui_pv_bild_beatmap": "Nur Beatmap-Hintergrund",
+    "ui_pv_bild_aus": "Aus",
+    "ui_pv_bilddunkel": "Bild abdunkeln",
+    "ui_pv_bildblur": "Bild unscharf",
+    "ui_pv_bildzoom": "Bild bewegt sich im Takt",
+    "ui_pv_hintergrund": "Hintergrund ohne Bild",
+    "ui_pv_hintergrund_verlauf": "Verlauf",
+    "ui_pv_hintergrund_dunkel": "Dunkel",
+    "ui_pv_hintergrund_schwarz": "Schwarz",
+    "ui_pv_g_logo": "Logo",
+    "ui_pv_inhalt": "Auf dem Logo",
+    "ui_pv_inhalt_a": "Astrie-A",
+    "ui_pv_inhalt_name": "Eigener Name",
+    "ui_pv_inhalt_nichts": "Nichts",
+    "ui_pv_name": "Name (bis 4 Wörter)",
+    "ui_pv_namezeilen": "Anordnung",
+    "ui_pv_namezeilen_auto": "Automatisch",
+    "ui_pv_namezeilen_eine": "Eine Zeile",
+    "ui_pv_namezeilen_wort": "Jedes Wort eine Zeile",
+    "ui_pv_namezeilen_kreis": "Im Kreis",
+    "ui_pv_schrift": "Schrift",
+    "ui_pv_schrift_modern": "Modern",
+    "ui_pv_schrift_rund": "Rund",
+    "ui_pv_schrift_klassisch": "Klassisch",
+    "ui_pv_schrift_technik": "Technik",
+    "ui_pv_schrift_locker": "Locker",
+    "ui_pv_schriftdicke": "Schriftdicke",
+    "ui_pv_namegroesse": "Namen-Größe",
+    "ui_pv_nameabstand": "Buchstaben-Abstand",
+    "ui_pv_namedreh": "Namen drehen",
+    "ui_pv_namegross": "Alles in Großbuchstaben",
+    "ui_pv_namefarbe": "Namen-Farbe",
+    "ui_pv_namefarbe_weiss": "Weiß",
+    "ui_pv_namefarbe_hell": "Passend zum Logo",
+    "ui_pv_namefarbe_eigen": "Eigene Farbe",
+    "ui_pv_namefarbe2": "Eigene Namen-Farbe",
+    "ui_pv_nameeffekt": "Namen-Effekt",
+    "ui_pv_nameeffekt_keiner": "Keiner",
+    "ui_pv_nameeffekt_schatten": "Schatten",
+    "ui_pv_nameeffekt_umriss": "Nur Umriss",
+    "ui_pv_nameeffekt_leuchten": "Leuchten im Takt",
+    "ui_pv_nametakt": "Wörter hüpfen im Takt",
+    "ui_pv_groesse": "Logo-Größe",
+    "ui_pv_puls": "Puls im Takt",
+    "ui_pv_welle": "Wellen bei jedem Beat",
+    "ui_pv_g_dreiecke": "Dreiecke",
+    "ui_pv_dreiecke": "Anzahl",
+    "ui_pv_dreieckart": "Stil",
+    "ui_pv_dreieckart_solid": "Gefüllt",
+    "ui_pv_dreieckart_umriss": "Umriss",
+    "ui_pv_dreieckart_gemischt": "Gemischt",
+    "ui_pv_dreiecklinie": "Linien-Dicke",
+    "ui_pv_dreieckende": "Oben ausblenden",
+    "ui_pv_dreieckgroesse": "Größe",
+    "ui_pv_tempo": "Tempo",
+    "ui_pv_hintendreiecke": "Auch im Hintergrund",
+    "ui_pv_g_balken": "Musik-Balken",
+    "ui_pv_balkenart": "Balken",
+    "ui_pv_balkenart_dicht": "Dicht (5 Runden)",
+    "ui_pv_balkenart_klar": "Klar (1 Runde)",
+    "ui_pv_balkenart_aus": "Aus",
+    "ui_pv_balken": "Balken-Höhe",
+    "ui_pv_g_blitz": "Kiai und Extras",
+    "ui_pv_blitz": "Kiai-Blitz (0 = aus)",
+    "ui_pv_seiten": "Seiten blitzen mit",
+    "ui_pv_immer": "Auch ohne Kiai blitzen",
+    "ui_pv_titel": "Liedtitel zeigen",
+    "ui_pv_maus": "Maus-Bewegung"
+   },
+   "en-us": {
+    "ui_pv_g_farben": "Colors and background",
+    "ui_pv_farben": "Colors",
+    "ui_pv_farben_material": "Material You",
+    "ui_pv_farben_bild": "From the song image",
+    "ui_pv_farben_rosa": "Pink",
+    "ui_pv_farben_eigen": "Custom color",
+    "ui_pv_farbe": "Custom color",
+    "ui_pv_bild": "Song image",
+    "ui_pv_bild_beides": "Beatmap background or cover",
+    "ui_pv_bild_beatmap": "Beatmap background only",
+    "ui_pv_bild_aus": "Off",
+    "ui_pv_bilddunkel": "Dim image",
+    "ui_pv_bildblur": "Blur image",
+    "ui_pv_bildzoom": "Image moves with the beat",
+    "ui_pv_hintergrund": "Background without image",
+    "ui_pv_hintergrund_verlauf": "Gradient",
+    "ui_pv_hintergrund_dunkel": "Dark",
+    "ui_pv_hintergrund_schwarz": "Black",
+    "ui_pv_g_logo": "Logo",
+    "ui_pv_inhalt": "On the logo",
+    "ui_pv_inhalt_a": "Astrie A",
+    "ui_pv_inhalt_name": "Custom name",
+    "ui_pv_inhalt_nichts": "Nothing",
+    "ui_pv_name": "Name (up to 4 words)",
+    "ui_pv_namezeilen": "Layout",
+    "ui_pv_namezeilen_auto": "Automatic",
+    "ui_pv_namezeilen_eine": "One line",
+    "ui_pv_namezeilen_wort": "One word per line",
+    "ui_pv_namezeilen_kreis": "In a circle",
+    "ui_pv_schrift": "Font",
+    "ui_pv_schrift_modern": "Modern",
+    "ui_pv_schrift_rund": "Rounded",
+    "ui_pv_schrift_klassisch": "Classic",
+    "ui_pv_schrift_technik": "Techno",
+    "ui_pv_schrift_locker": "Casual",
+    "ui_pv_schriftdicke": "Font weight",
+    "ui_pv_namegroesse": "Name size",
+    "ui_pv_nameabstand": "Letter spacing",
+    "ui_pv_namedreh": "Rotate name",
+    "ui_pv_namegross": "All caps",
+    "ui_pv_namefarbe": "Name color",
+    "ui_pv_namefarbe_weiss": "White",
+    "ui_pv_namefarbe_hell": "Matching the logo",
+    "ui_pv_namefarbe_eigen": "Custom color",
+    "ui_pv_namefarbe2": "Custom name color",
+    "ui_pv_nameeffekt": "Name effect",
+    "ui_pv_nameeffekt_keiner": "None",
+    "ui_pv_nameeffekt_schatten": "Shadow",
+    "ui_pv_nameeffekt_umriss": "Outline only",
+    "ui_pv_nameeffekt_leuchten": "Glow with the beat",
+    "ui_pv_nametakt": "Words bounce with the beat",
+    "ui_pv_groesse": "Logo size",
+    "ui_pv_puls": "Beat pulse",
+    "ui_pv_welle": "Ripple on every beat",
+    "ui_pv_g_dreiecke": "Triangles",
+    "ui_pv_dreiecke": "Amount",
+    "ui_pv_dreieckart": "Style",
+    "ui_pv_dreieckart_solid": "Solid",
+    "ui_pv_dreieckart_umriss": "Outline",
+    "ui_pv_dreieckart_gemischt": "Mixed",
+    "ui_pv_dreiecklinie": "Line width",
+    "ui_pv_dreieckende": "Fade out at the top",
+    "ui_pv_dreieckgroesse": "Size",
+    "ui_pv_tempo": "Speed",
+    "ui_pv_hintendreiecke": "In the background too",
+    "ui_pv_g_balken": "Music bars",
+    "ui_pv_balkenart": "Bars",
+    "ui_pv_balkenart_dicht": "Dense (5 rounds)",
+    "ui_pv_balkenart_klar": "Clean (1 round)",
+    "ui_pv_balkenart_aus": "Off",
+    "ui_pv_balken": "Bar height",
+    "ui_pv_g_blitz": "Kiai and extras",
+    "ui_pv_blitz": "Kiai flash (0 = off)",
+    "ui_pv_seiten": "Flash the sides too",
+    "ui_pv_immer": "Flash without kiai too",
+    "ui_pv_titel": "Show song title",
+    "ui_pv_maus": "Mouse movement"
+   }
+  },
+  "properties": {
+   "g_farben": {
+    "order": 1,
+    "text": "ui_pv_g_farben",
+    "type": "group"
+   },
+   "farben": {
+    "order": 2,
+    "text": "ui_pv_farben",
+    "type": "combo",
+    "value": "material",
+    "options": [
+     {
+      "label": "ui_pv_farben_material",
+      "value": "material"
+     },
+     {
+      "label": "ui_pv_farben_bild",
+      "value": "bild"
+     },
+     {
+      "label": "ui_pv_farben_rosa",
+      "value": "rosa"
+     },
+     {
+      "label": "ui_pv_farben_eigen",
+      "value": "eigen"
+     }
+    ]
+   },
+   "farbe": {
+    "order": 3,
+    "text": "ui_pv_farbe",
+    "type": "color",
+    "value": "0.56 0.42 0.88",
+    "condition": "farben.value == 'eigen'"
+   },
+   "bild": {
+    "order": 4,
+    "text": "ui_pv_bild",
+    "type": "combo",
+    "value": "beides",
+    "options": [
+     {
+      "label": "ui_pv_bild_beides",
+      "value": "beides"
+     },
+     {
+      "label": "ui_pv_bild_beatmap",
+      "value": "beatmap"
+     },
+     {
+      "label": "ui_pv_bild_aus",
+      "value": "aus"
+     }
+    ]
+   },
+   "bilddunkel": {
+    "order": 5,
+    "text": "ui_pv_bilddunkel",
+    "type": "slider",
+    "min": 0,
+    "max": 95,
+    "value": 55,
+    "condition": "bild.value != 'aus'"
+   },
+   "bildblur": {
+    "order": 6,
+    "text": "ui_pv_bildblur",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 0,
+    "condition": "bild.value != 'aus'"
+   },
+   "bildzoom": {
+    "order": 7,
+    "text": "ui_pv_bildzoom",
+    "type": "bool",
+    "value": true,
+    "condition": "bild.value != 'aus'"
+   },
+   "hintergrund": {
+    "order": 8,
+    "text": "ui_pv_hintergrund",
+    "type": "combo",
+    "value": "verlauf",
+    "options": [
+     {
+      "label": "ui_pv_hintergrund_verlauf",
+      "value": "verlauf"
+     },
+     {
+      "label": "ui_pv_hintergrund_dunkel",
+      "value": "dunkel"
+     },
+     {
+      "label": "ui_pv_hintergrund_schwarz",
+      "value": "schwarz"
+     }
+    ]
+   },
+   "g_logo": {
+    "order": 9,
+    "text": "ui_pv_g_logo",
+    "type": "group"
+   },
+   "inhalt": {
+    "order": 10,
+    "text": "ui_pv_inhalt",
+    "type": "combo",
+    "value": "a",
+    "options": [
+     {
+      "label": "ui_pv_inhalt_a",
+      "value": "a"
+     },
+     {
+      "label": "ui_pv_inhalt_name",
+      "value": "name"
+     },
+     {
+      "label": "ui_pv_inhalt_nichts",
+      "value": "nichts"
+     }
+    ]
+   },
+   "name": {
+    "order": 11,
+    "text": "ui_pv_name",
+    "type": "textinput",
+    "value": "Astrie OS",
+    "condition": "inhalt.value == 'name'"
+   },
+   "namezeilen": {
+    "order": 12,
+    "text": "ui_pv_namezeilen",
+    "type": "combo",
+    "value": "auto",
+    "options": [
+     {
+      "label": "ui_pv_namezeilen_auto",
+      "value": "auto"
+     },
+     {
+      "label": "ui_pv_namezeilen_eine",
+      "value": "eine"
+     },
+     {
+      "label": "ui_pv_namezeilen_wort",
+      "value": "wort"
+     },
+     {
+      "label": "ui_pv_namezeilen_kreis",
+      "value": "kreis"
+     }
+    ],
+    "condition": "inhalt.value == 'name'"
+   },
+   "schrift": {
+    "order": 13,
+    "text": "ui_pv_schrift",
+    "type": "combo",
+    "value": "modern",
+    "options": [
+     {
+      "label": "ui_pv_schrift_modern",
+      "value": "modern"
+     },
+     {
+      "label": "ui_pv_schrift_rund",
+      "value": "rund"
+     },
+     {
+      "label": "ui_pv_schrift_klassisch",
+      "value": "klassisch"
+     },
+     {
+      "label": "ui_pv_schrift_technik",
+      "value": "technik"
+     },
+     {
+      "label": "ui_pv_schrift_locker",
+      "value": "locker"
+     }
+    ],
+    "condition": "inhalt.value == 'name'"
+   },
+   "schriftdicke": {
+    "order": 14,
+    "text": "ui_pv_schriftdicke",
+    "type": "slider",
+    "min": 300,
+    "max": 900,
+    "step": 100,
+    "value": 800,
+    "condition": "inhalt.value == 'name'"
+   },
+   "namegroesse": {
+    "order": 15,
+    "text": "ui_pv_namegroesse",
+    "type": "slider",
+    "min": 40,
+    "max": 160,
+    "value": 100,
+    "condition": "inhalt.value == 'name'"
+   },
+   "nameabstand": {
+    "order": 16,
+    "text": "ui_pv_nameabstand",
+    "type": "slider",
+    "min": -10,
+    "max": 40,
+    "value": 0,
+    "condition": "inhalt.value == 'name'"
+   },
+   "namedreh": {
+    "order": 17,
+    "text": "ui_pv_namedreh",
+    "type": "slider",
+    "min": -45,
+    "max": 45,
+    "value": 0,
+    "condition": "inhalt.value == 'name'"
+   },
+   "namegross": {
+    "order": 18,
+    "text": "ui_pv_namegross",
+    "type": "bool",
+    "value": false,
+    "condition": "inhalt.value == 'name'"
+   },
+   "namefarbe": {
+    "order": 19,
+    "text": "ui_pv_namefarbe",
+    "type": "combo",
+    "value": "weiss",
+    "options": [
+     {
+      "label": "ui_pv_namefarbe_weiss",
+      "value": "weiss"
+     },
+     {
+      "label": "ui_pv_namefarbe_hell",
+      "value": "hell"
+     },
+     {
+      "label": "ui_pv_namefarbe_eigen",
+      "value": "eigen"
+     }
+    ],
+    "condition": "inhalt.value == 'name'"
+   },
+   "namefarbe2": {
+    "order": 20,
+    "text": "ui_pv_namefarbe2",
+    "type": "color",
+    "value": "1 0.85 0.4",
+    "condition": "inhalt.value == 'name' && namefarbe.value == 'eigen'"
+   },
+   "nameeffekt": {
+    "order": 21,
+    "text": "ui_pv_nameeffekt",
+    "type": "combo",
+    "value": "schatten",
+    "options": [
+     {
+      "label": "ui_pv_nameeffekt_keiner",
+      "value": "keiner"
+     },
+     {
+      "label": "ui_pv_nameeffekt_schatten",
+      "value": "schatten"
+     },
+     {
+      "label": "ui_pv_nameeffekt_umriss",
+      "value": "umriss"
+     },
+     {
+      "label": "ui_pv_nameeffekt_leuchten",
+      "value": "leuchten"
+     }
+    ],
+    "condition": "inhalt.value == 'name'"
+   },
+   "nametakt": {
+    "order": 22,
+    "text": "ui_pv_nametakt",
+    "type": "bool",
+    "value": true,
+    "condition": "inhalt.value == 'name'"
+   },
+   "groesse": {
+    "order": 23,
+    "text": "ui_pv_groesse",
+    "type": "slider",
+    "min": 40,
+    "max": 160,
+    "value": 100
+   },
+   "puls": {
+    "order": 24,
+    "text": "ui_pv_puls",
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "value": 100
+   },
+   "welle": {
+    "order": 25,
+    "text": "ui_pv_welle",
+    "type": "bool",
+    "value": true
+   },
+   "g_dreiecke": {
+    "order": 26,
+    "text": "ui_pv_g_dreiecke",
+    "type": "group"
+   },
+   "dreiecke": {
+    "order": 27,
+    "text": "ui_pv_dreiecke",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 50
+   },
+   "dreieckart": {
+    "order": 28,
+    "text": "ui_pv_dreieckart",
+    "type": "combo",
+    "value": "solid",
+    "options": [
+     {
+      "label": "ui_pv_dreieckart_solid",
+      "value": "solid"
+     },
+     {
+      "label": "ui_pv_dreieckart_umriss",
+      "value": "umriss"
+     },
+     {
+      "label": "ui_pv_dreieckart_gemischt",
+      "value": "gemischt"
+     }
+    ],
+    "condition": "dreiecke.value > 0"
+   },
+   "dreiecklinie": {
+    "order": 29,
+    "text": "ui_pv_dreiecklinie",
+    "type": "slider",
+    "min": 30,
+    "max": 300,
+    "value": 100,
+    "condition": "dreiecke.value > 0 && dreieckart.value != 'solid'"
+   },
+   "dreieckende": {
+    "order": 30,
+    "text": "ui_pv_dreieckende",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 45,
+    "condition": "dreiecke.value > 0"
+   },
+   "dreieckgroesse": {
+    "order": 31,
+    "text": "ui_pv_dreieckgroesse",
+    "type": "slider",
+    "min": 30,
+    "max": 250,
+    "value": 100,
+    "condition": "dreiecke.value > 0"
+   },
+   "tempo": {
+    "order": 32,
+    "text": "ui_pv_tempo",
+    "type": "slider",
+    "min": 0,
+    "max": 300,
+    "value": 100,
+    "condition": "dreiecke.value > 0"
+   },
+   "hintendreiecke": {
+    "order": 33,
+    "text": "ui_pv_hintendreiecke",
+    "type": "bool",
+    "value": true
+   },
+   "g_balken": {
+    "order": 34,
+    "text": "ui_pv_g_balken",
+    "type": "group"
+   },
+   "balkenart": {
+    "order": 35,
+    "text": "ui_pv_balkenart",
+    "type": "combo",
+    "value": "dicht",
+    "options": [
+     {
+      "label": "ui_pv_balkenart_dicht",
+      "value": "dicht"
+     },
+     {
+      "label": "ui_pv_balkenart_klar",
+      "value": "klar"
+     },
+     {
+      "label": "ui_pv_balkenart_aus",
+      "value": "aus"
+     }
+    ]
+   },
+   "balken": {
+    "order": 36,
+    "text": "ui_pv_balken",
+    "type": "slider",
+    "min": 20,
+    "max": 250,
+    "value": 100,
+    "condition": "balkenart.value != 'aus'"
+   },
+   "g_blitz": {
+    "order": 37,
+    "text": "ui_pv_g_blitz",
+    "type": "group"
+   },
+   "blitz": {
+    "order": 38,
+    "text": "ui_pv_blitz",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 60
+   },
+   "seiten": {
+    "order": 39,
+    "text": "ui_pv_seiten",
+    "type": "bool",
+    "value": true,
+    "condition": "blitz.value > 0"
+   },
+   "immer": {
+    "order": 40,
+    "text": "ui_pv_immer",
+    "type": "bool",
+    "value": false,
+    "condition": "blitz.value > 0"
+   },
+   "titel": {
+    "order": 41,
+    "text": "ui_pv_titel",
+    "type": "bool",
+    "value": true
+   },
+   "maus": {
+    "order": 42,
+    "text": "ui_pv_maus",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 40
+   }
+  }
+ }
+}
