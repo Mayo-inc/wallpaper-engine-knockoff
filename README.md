@@ -44,3 +44,12 @@ Braucht Emscripten, Podman oder Docker. Nur am Wallpaper gearbeitet? Auch dann n
 | `assets/expressive/schrift/` | Google Sans, SIL Open Font License (`OFL.txt`) |
 | `sdk/astrie.hpp` | Astrie-SDK für C++, Kopie aus AstrieOS |
 | `hallo-cpp/` | Beispiel-Mod aus AstrieOS, gehört nicht zum Paket |
+
+## Bilder
+
+Das Banner und das Cover zeigen Werke von Künstlern auf Pixiv. Die Namen stehen auf den Seiten:
+
+- https://www.pixiv.net/en/artworks/140435128
+- https://www.pixiv.net/en/artworks/149016677
+
+Die Bilder gehören ihren Künstlern. Die MIT-Lizenz dieser Mod gilt **nicht** für sie.
