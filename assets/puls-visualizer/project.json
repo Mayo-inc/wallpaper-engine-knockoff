@@ -37,10 +37,10 @@
     "ui_pv_namezeilen_kreis": "Im Kreis",
     "ui_pv_schrift": "Schrift",
     "ui_pv_schrift_modern": "Modern",
-    "ui_pv_schrift_rund": "Rund",
-    "ui_pv_schrift_klassisch": "Klassisch",
-    "ui_pv_schrift_technik": "Technik",
-    "ui_pv_schrift_locker": "Locker",
+    "ui_pv_schrift_rund": "Rund (vom Gerät)",
+    "ui_pv_schrift_klassisch": "Klassisch (vom Gerät)",
+    "ui_pv_schrift_technik": "Technik (vom Gerät)",
+    "ui_pv_schrift_locker": "Locker (vom Gerät)",
     "ui_pv_schriftdicke": "Schriftdicke",
     "ui_pv_namegroesse": "Namen-Größe",
     "ui_pv_nameabstand": "Buchstaben-Abstand",
@@ -82,7 +82,83 @@
     "ui_pv_seiten": "Seiten blitzen mit",
     "ui_pv_immer": "Auch ohne Kiai blitzen",
     "ui_pv_titel": "Liedtitel zeigen",
-    "ui_pv_maus": "Maus-Bewegung"
+    "ui_pv_maus": "Maus-Bewegung",
+    "ui_pv_g_m3": "Material 3 Expressive",
+    "ui_pv_m3": "Expressive-Stil",
+    "ui_pv_m3form": "Form vom Logo",
+    "ui_pv_m3form_wechsel": "Verwandelt sich",
+    "ui_pv_m3form_cookie4": "Cookie, 4 Wellen",
+    "ui_pv_m3form_cookie6": "Cookie, 6 Wellen",
+    "ui_pv_m3form_cookie9": "Cookie, 9 Wellen",
+    "ui_pv_m3form_cookie12": "Cookie, 12 Wellen",
+    "ui_pv_m3form_klee4": "Klee",
+    "ui_pv_m3form_klee8": "Klee, 8 Blätter",
+    "ui_pv_m3form_blume": "Blume",
+    "ui_pv_m3form_sonne": "Sonne",
+    "ui_pv_m3form_strahlen": "Strahlen",
+    "ui_pv_m3form_herz": "Herz",
+    "ui_pv_m3form_quadrat": "Weiches Quadrat",
+    "ui_pv_m3form_fuenfeck": "Fünfeck",
+    "ui_pv_m3form_juwel": "Juwel",
+    "ui_pv_m3form_kreis": "Kreis",
+    "ui_pv_m3formen": "Welche Formen",
+    "ui_pv_m3formen_gemischt": "Alle",
+    "ui_pv_m3formen_cookies": "Cookies",
+    "ui_pv_m3formen_blumen": "Blumen",
+    "ui_pv_m3formen_kantig": "Kantig",
+    "ui_pv_m3formen_strahlen": "Strahlen",
+    "ui_pv_m3formen_herzen": "Herzen",
+    "ui_pv_m3wechsel": "Logo verwandelt sich",
+    "ui_pv_m3wechsel_beat": "Bei jedem Beat",
+    "ui_pv_m3wechsel_takt": "Einmal pro Takt",
+    "ui_pv_m3wechsel_kiai": "Nur im Kiai",
+    "ui_pv_m3wechsel_zeit": "Alle paar Sekunden",
+    "ui_pv_m3feder": "Federung",
+    "ui_pv_m3dreh": "Logo dreht sich",
+    "ui_pv_m3palette": "Palette",
+    "ui_pv_m3palette_ausdruck": "Expressive",
+    "ui_pv_m3palette_lebendig": "Lebendig",
+    "ui_pv_m3palette_ruhig": "Ruhig",
+    "ui_pv_m3palette_ton": "Ein Farbton",
+    "ui_pv_m3palette_regenbogen": "Regenbogen",
+    "ui_pv_m3palette_obst": "Obstsalat",
+    "ui_pv_m3palette_grau": "Grau",
+    "ui_pv_m3palette_aus": "Aus (wie ohne Expressive)",
+    "ui_pv_m3modus": "Hell oder dunkel",
+    "ui_pv_m3modus_dunkel": "Dunkel",
+    "ui_pv_m3modus_hell": "Hell",
+    "ui_pv_m3modus_zeit": "Nach Uhrzeit",
+    "ui_pv_m3rand": "Rand vom Logo",
+    "ui_pv_m3rand_ton": "Passend zur Farbe",
+    "ui_pv_m3rand_weiss": "Weiß",
+    "ui_pv_m3rand_keiner": "Keiner",
+    "ui_pv_m3schatten": "Zweite Form dahinter",
+    "ui_pv_m3teile": "Was schwebt",
+    "ui_pv_m3teile_formen": "Formen",
+    "ui_pv_m3teile_dreiecke": "Dreiecke",
+    "ui_pv_m3teile_gemischt": "Gemischt",
+    "ui_pv_m3balken": "Musik-Balken",
+    "ui_pv_m3balken_pillen": "Runde Pillen",
+    "ui_pv_m3balken_punkte": "Hüpfende Punkte",
+    "ui_pv_m3balken_welle": "Welliger Ring (zeigt die Stelle im Lied)",
+    "ui_pv_m3balken_normal": "Wie sonst",
+    "ui_pv_m3karte": "Liedtitel als Karte",
+    "ui_pv_m3dicke": "Name wird im Takt dicker",
+    "ui_pv_g_schrift": "Schrift",
+    "ui_pv_schrift_flexrund": "Google Sans Flex, rund",
+    "ui_pv_schrift_flexbreit": "Google Sans Flex, breit",
+    "ui_pv_schrift_flexschmal": "Google Sans Flex, schmal",
+    "ui_pv_schrift_unbounded": "Unbounded",
+    "ui_pv_schrift_fredoka": "Fredoka",
+    "ui_pv_schrift_bungee": "Bungee",
+    "ui_pv_schrift_pacifico": "Pacifico (Handschrift)",
+    "ui_pv_schrift_monocraft": "Monocraft (Pixel)",
+    "ui_pv_schrift_jetbrains": "JetBrains Mono",
+    "ui_pv_schrift_geraet": "Installierte Schrift …",
+    "ui_pv_schrift_datei": "Eigene Datei …",
+    "ui_pv_schriftdatei": "Schriftdatei (TTF, OTF, WOFF)",
+    "ui_pv_schriftgeraet": "Name der installierten Schrift",
+    "ui_pv_titelschrift": "Auch für den Liedtitel"
    },
    "en-us": {
     "ui_pv_g_farben": "Colors and background",
@@ -116,10 +192,10 @@
     "ui_pv_namezeilen_kreis": "In a circle",
     "ui_pv_schrift": "Font",
     "ui_pv_schrift_modern": "Modern",
-    "ui_pv_schrift_rund": "Rounded",
-    "ui_pv_schrift_klassisch": "Classic",
-    "ui_pv_schrift_technik": "Techno",
-    "ui_pv_schrift_locker": "Casual",
+    "ui_pv_schrift_rund": "Round (from device)",
+    "ui_pv_schrift_klassisch": "Classic (from device)",
+    "ui_pv_schrift_technik": "Tech (from device)",
+    "ui_pv_schrift_locker": "Casual (from device)",
     "ui_pv_schriftdicke": "Font weight",
     "ui_pv_namegroesse": "Name size",
     "ui_pv_nameabstand": "Letter spacing",
@@ -161,17 +237,401 @@
     "ui_pv_seiten": "Flash the sides too",
     "ui_pv_immer": "Flash without kiai too",
     "ui_pv_titel": "Show song title",
-    "ui_pv_maus": "Mouse movement"
+    "ui_pv_maus": "Mouse movement",
+    "ui_pv_g_m3": "Material 3 Expressive",
+    "ui_pv_m3": "Expressive style",
+    "ui_pv_m3form": "Logo shape",
+    "ui_pv_m3form_wechsel": "Keeps morphing",
+    "ui_pv_m3form_cookie4": "Cookie, 4 waves",
+    "ui_pv_m3form_cookie6": "Cookie, 6 waves",
+    "ui_pv_m3form_cookie9": "Cookie, 9 waves",
+    "ui_pv_m3form_cookie12": "Cookie, 12 waves",
+    "ui_pv_m3form_klee4": "Clover",
+    "ui_pv_m3form_klee8": "Clover, 8 leaves",
+    "ui_pv_m3form_blume": "Flower",
+    "ui_pv_m3form_sonne": "Sun",
+    "ui_pv_m3form_strahlen": "Burst",
+    "ui_pv_m3form_herz": "Heart",
+    "ui_pv_m3form_quadrat": "Soft square",
+    "ui_pv_m3form_fuenfeck": "Pentagon",
+    "ui_pv_m3form_juwel": "Gem",
+    "ui_pv_m3form_kreis": "Circle",
+    "ui_pv_m3formen": "Which shapes",
+    "ui_pv_m3formen_gemischt": "All",
+    "ui_pv_m3formen_cookies": "Cookies",
+    "ui_pv_m3formen_blumen": "Flowers",
+    "ui_pv_m3formen_kantig": "Angular",
+    "ui_pv_m3formen_strahlen": "Bursts",
+    "ui_pv_m3formen_herzen": "Hearts",
+    "ui_pv_m3wechsel": "Logo morphs",
+    "ui_pv_m3wechsel_beat": "On every beat",
+    "ui_pv_m3wechsel_takt": "Once per bar",
+    "ui_pv_m3wechsel_kiai": "Only during kiai",
+    "ui_pv_m3wechsel_zeit": "Every few seconds",
+    "ui_pv_m3feder": "Springiness",
+    "ui_pv_m3dreh": "Logo rotation",
+    "ui_pv_m3palette": "Palette",
+    "ui_pv_m3palette_ausdruck": "Expressive",
+    "ui_pv_m3palette_lebendig": "Vibrant",
+    "ui_pv_m3palette_ruhig": "Calm",
+    "ui_pv_m3palette_ton": "Single hue",
+    "ui_pv_m3palette_regenbogen": "Rainbow",
+    "ui_pv_m3palette_obst": "Fruit salad",
+    "ui_pv_m3palette_grau": "Monochrome",
+    "ui_pv_m3palette_aus": "Off (same as without Expressive)",
+    "ui_pv_m3modus": "Light or dark",
+    "ui_pv_m3modus_dunkel": "Dark",
+    "ui_pv_m3modus_hell": "Light",
+    "ui_pv_m3modus_zeit": "By time of day",
+    "ui_pv_m3rand": "Logo border",
+    "ui_pv_m3rand_ton": "Matching colour",
+    "ui_pv_m3rand_weiss": "White",
+    "ui_pv_m3rand_keiner": "None",
+    "ui_pv_m3schatten": "Second shape behind",
+    "ui_pv_m3teile": "What floats",
+    "ui_pv_m3teile_formen": "Shapes",
+    "ui_pv_m3teile_dreiecke": "Triangles",
+    "ui_pv_m3teile_gemischt": "Mixed",
+    "ui_pv_m3balken": "Music bars",
+    "ui_pv_m3balken_pillen": "Round pills",
+    "ui_pv_m3balken_punkte": "Bouncing dots",
+    "ui_pv_m3balken_welle": "Wavy ring (shows song position)",
+    "ui_pv_m3balken_normal": "As usual",
+    "ui_pv_m3karte": "Song title as a card",
+    "ui_pv_m3dicke": "Name gets bolder on the beat",
+    "ui_pv_g_schrift": "Font",
+    "ui_pv_schrift_flexrund": "Google Sans Flex, round",
+    "ui_pv_schrift_flexbreit": "Google Sans Flex, wide",
+    "ui_pv_schrift_flexschmal": "Google Sans Flex, narrow",
+    "ui_pv_schrift_unbounded": "Unbounded",
+    "ui_pv_schrift_fredoka": "Fredoka",
+    "ui_pv_schrift_bungee": "Bungee",
+    "ui_pv_schrift_pacifico": "Pacifico (handwriting)",
+    "ui_pv_schrift_monocraft": "Monocraft (pixel)",
+    "ui_pv_schrift_jetbrains": "JetBrains Mono",
+    "ui_pv_schrift_geraet": "Installed font …",
+    "ui_pv_schrift_datei": "Your own file …",
+    "ui_pv_schriftdatei": "Font file (TTF, OTF, WOFF)",
+    "ui_pv_schriftgeraet": "Name of the installed font",
+    "ui_pv_titelschrift": "Also for the song title"
    }
   },
   "properties": {
+   "g_m3": {
+    "text": "ui_pv_g_m3",
+    "type": "group",
+    "order": 1
+   },
+   "m3": {
+    "text": "ui_pv_m3",
+    "type": "bool",
+    "value": false,
+    "order": 2
+   },
+   "m3form": {
+    "text": "ui_pv_m3form",
+    "type": "combo",
+    "value": "wechsel",
+    "options": [
+     {
+      "label": "ui_pv_m3form_wechsel",
+      "value": "wechsel"
+     },
+     {
+      "label": "ui_pv_m3form_cookie4",
+      "value": "cookie4"
+     },
+     {
+      "label": "ui_pv_m3form_cookie6",
+      "value": "cookie6"
+     },
+     {
+      "label": "ui_pv_m3form_cookie9",
+      "value": "cookie9"
+     },
+     {
+      "label": "ui_pv_m3form_cookie12",
+      "value": "cookie12"
+     },
+     {
+      "label": "ui_pv_m3form_klee4",
+      "value": "klee4"
+     },
+     {
+      "label": "ui_pv_m3form_klee8",
+      "value": "klee8"
+     },
+     {
+      "label": "ui_pv_m3form_blume",
+      "value": "blume"
+     },
+     {
+      "label": "ui_pv_m3form_sonne",
+      "value": "sonne"
+     },
+     {
+      "label": "ui_pv_m3form_strahlen",
+      "value": "strahlen"
+     },
+     {
+      "label": "ui_pv_m3form_herz",
+      "value": "herz"
+     },
+     {
+      "label": "ui_pv_m3form_quadrat",
+      "value": "quadrat"
+     },
+     {
+      "label": "ui_pv_m3form_fuenfeck",
+      "value": "fuenfeck"
+     },
+     {
+      "label": "ui_pv_m3form_juwel",
+      "value": "juwel"
+     },
+     {
+      "label": "ui_pv_m3form_kreis",
+      "value": "kreis"
+     }
+    ],
+    "condition": "m3.value == true",
+    "order": 3
+   },
+   "m3formen": {
+    "text": "ui_pv_m3formen",
+    "type": "combo",
+    "value": "gemischt",
+    "options": [
+     {
+      "label": "ui_pv_m3formen_gemischt",
+      "value": "gemischt"
+     },
+     {
+      "label": "ui_pv_m3formen_cookies",
+      "value": "cookies"
+     },
+     {
+      "label": "ui_pv_m3formen_blumen",
+      "value": "blumen"
+     },
+     {
+      "label": "ui_pv_m3formen_kantig",
+      "value": "kantig"
+     },
+     {
+      "label": "ui_pv_m3formen_strahlen",
+      "value": "strahlen"
+     },
+     {
+      "label": "ui_pv_m3formen_herzen",
+      "value": "herzen"
+     }
+    ],
+    "condition": "m3.value == true",
+    "order": 4
+   },
+   "m3wechsel": {
+    "text": "ui_pv_m3wechsel",
+    "type": "combo",
+    "value": "takt",
+    "options": [
+     {
+      "label": "ui_pv_m3wechsel_beat",
+      "value": "beat"
+     },
+     {
+      "label": "ui_pv_m3wechsel_takt",
+      "value": "takt"
+     },
+     {
+      "label": "ui_pv_m3wechsel_kiai",
+      "value": "kiai"
+     },
+     {
+      "label": "ui_pv_m3wechsel_zeit",
+      "value": "zeit"
+     }
+    ],
+    "condition": "m3.value == true && m3form.value == 'wechsel'",
+    "order": 5
+   },
+   "m3feder": {
+    "text": "ui_pv_m3feder",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 65,
+    "condition": "m3.value == true",
+    "order": 6
+   },
+   "m3dreh": {
+    "text": "ui_pv_m3dreh",
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "value": 50,
+    "condition": "m3.value == true",
+    "order": 7
+   },
+   "m3palette": {
+    "text": "ui_pv_m3palette",
+    "type": "combo",
+    "value": "ausdruck",
+    "options": [
+     {
+      "label": "ui_pv_m3palette_ausdruck",
+      "value": "ausdruck"
+     },
+     {
+      "label": "ui_pv_m3palette_lebendig",
+      "value": "lebendig"
+     },
+     {
+      "label": "ui_pv_m3palette_ruhig",
+      "value": "ruhig"
+     },
+     {
+      "label": "ui_pv_m3palette_ton",
+      "value": "ton"
+     },
+     {
+      "label": "ui_pv_m3palette_regenbogen",
+      "value": "regenbogen"
+     },
+     {
+      "label": "ui_pv_m3palette_obst",
+      "value": "obst"
+     },
+     {
+      "label": "ui_pv_m3palette_grau",
+      "value": "grau"
+     },
+     {
+      "label": "ui_pv_m3palette_aus",
+      "value": "aus"
+     }
+    ],
+    "condition": "m3.value == true",
+    "order": 8
+   },
+   "m3modus": {
+    "text": "ui_pv_m3modus",
+    "type": "combo",
+    "value": "dunkel",
+    "options": [
+     {
+      "label": "ui_pv_m3modus_dunkel",
+      "value": "dunkel"
+     },
+     {
+      "label": "ui_pv_m3modus_hell",
+      "value": "hell"
+     },
+     {
+      "label": "ui_pv_m3modus_zeit",
+      "value": "zeit"
+     }
+    ],
+    "condition": "m3.value == true && m3palette.value != 'aus'",
+    "order": 9
+   },
+   "m3rand": {
+    "text": "ui_pv_m3rand",
+    "type": "combo",
+    "value": "ton",
+    "options": [
+     {
+      "label": "ui_pv_m3rand_ton",
+      "value": "ton"
+     },
+     {
+      "label": "ui_pv_m3rand_weiss",
+      "value": "weiss"
+     },
+     {
+      "label": "ui_pv_m3rand_keiner",
+      "value": "keiner"
+     }
+    ],
+    "condition": "m3.value == true",
+    "order": 10
+   },
+   "m3schatten": {
+    "text": "ui_pv_m3schatten",
+    "type": "bool",
+    "value": true,
+    "condition": "m3.value == true",
+    "order": 11
+   },
+   "m3teile": {
+    "text": "ui_pv_m3teile",
+    "type": "combo",
+    "value": "formen",
+    "options": [
+     {
+      "label": "ui_pv_m3teile_formen",
+      "value": "formen"
+     },
+     {
+      "label": "ui_pv_m3teile_dreiecke",
+      "value": "dreiecke"
+     },
+     {
+      "label": "ui_pv_m3teile_gemischt",
+      "value": "gemischt"
+     }
+    ],
+    "condition": "m3.value == true",
+    "order": 12
+   },
+   "m3balken": {
+    "text": "ui_pv_m3balken",
+    "type": "combo",
+    "value": "pillen",
+    "options": [
+     {
+      "label": "ui_pv_m3balken_pillen",
+      "value": "pillen"
+     },
+     {
+      "label": "ui_pv_m3balken_punkte",
+      "value": "punkte"
+     },
+     {
+      "label": "ui_pv_m3balken_welle",
+      "value": "welle"
+     },
+     {
+      "label": "ui_pv_m3balken_normal",
+      "value": "normal"
+     }
+    ],
+    "condition": "m3.value == true && balkenart.value != 'aus'",
+    "order": 13
+   },
+   "m3karte": {
+    "text": "ui_pv_m3karte",
+    "type": "bool",
+    "value": true,
+    "condition": "m3.value == true && titel.value == true",
+    "order": 14
+   },
+   "m3dicke": {
+    "text": "ui_pv_m3dicke",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 60,
+    "condition": "m3.value == true && inhalt.value == 'name' && (schrift.value == 'flexrund' || schrift.value == 'flexbreit' || schrift.value == 'flexschmal' || schrift.value == 'unbounded' || schrift.value == 'fredoka')",
+    "order": 15
+   },
    "g_farben": {
-    "order": 1,
+    "order": 16,
     "text": "ui_pv_g_farben",
     "type": "group"
    },
    "farben": {
-    "order": 2,
+    "order": 17,
     "text": "ui_pv_farben",
     "type": "combo",
     "value": "material",
@@ -195,14 +655,14 @@
     ]
    },
    "farbe": {
-    "order": 3,
+    "order": 18,
     "text": "ui_pv_farbe",
     "type": "color",
     "value": "0.56 0.42 0.88",
     "condition": "farben.value == 'eigen'"
    },
    "bild": {
-    "order": 4,
+    "order": 19,
     "text": "ui_pv_bild",
     "type": "combo",
     "value": "beides",
@@ -222,7 +682,7 @@
     ]
    },
    "bilddunkel": {
-    "order": 5,
+    "order": 20,
     "text": "ui_pv_bilddunkel",
     "type": "slider",
     "min": 0,
@@ -231,7 +691,7 @@
     "condition": "bild.value != 'aus'"
    },
    "bildblur": {
-    "order": 6,
+    "order": 21,
     "text": "ui_pv_bildblur",
     "type": "slider",
     "min": 0,
@@ -240,14 +700,14 @@
     "condition": "bild.value != 'aus'"
    },
    "bildzoom": {
-    "order": 7,
+    "order": 22,
     "text": "ui_pv_bildzoom",
     "type": "bool",
     "value": true,
     "condition": "bild.value != 'aus'"
    },
    "hintergrund": {
-    "order": 8,
+    "order": 23,
     "text": "ui_pv_hintergrund",
     "type": "combo",
     "value": "verlauf",
@@ -267,12 +727,12 @@
     ]
    },
    "g_logo": {
-    "order": 9,
+    "order": 24,
     "text": "ui_pv_g_logo",
     "type": "group"
    },
    "inhalt": {
-    "order": 10,
+    "order": 25,
     "text": "ui_pv_inhalt",
     "type": "combo",
     "value": "a",
@@ -292,14 +752,14 @@
     ]
    },
    "name": {
-    "order": 11,
+    "order": 26,
     "text": "ui_pv_name",
     "type": "textinput",
     "value": "Astrie OS",
     "condition": "inhalt.value == 'name'"
    },
    "namezeilen": {
-    "order": 12,
+    "order": 27,
     "text": "ui_pv_namezeilen",
     "type": "combo",
     "value": "auto",
@@ -323,47 +783,8 @@
     ],
     "condition": "inhalt.value == 'name'"
    },
-   "schrift": {
-    "order": 13,
-    "text": "ui_pv_schrift",
-    "type": "combo",
-    "value": "modern",
-    "options": [
-     {
-      "label": "ui_pv_schrift_modern",
-      "value": "modern"
-     },
-     {
-      "label": "ui_pv_schrift_rund",
-      "value": "rund"
-     },
-     {
-      "label": "ui_pv_schrift_klassisch",
-      "value": "klassisch"
-     },
-     {
-      "label": "ui_pv_schrift_technik",
-      "value": "technik"
-     },
-     {
-      "label": "ui_pv_schrift_locker",
-      "value": "locker"
-     }
-    ],
-    "condition": "inhalt.value == 'name'"
-   },
-   "schriftdicke": {
-    "order": 14,
-    "text": "ui_pv_schriftdicke",
-    "type": "slider",
-    "min": 300,
-    "max": 900,
-    "step": 100,
-    "value": 800,
-    "condition": "inhalt.value == 'name'"
-   },
    "namegroesse": {
-    "order": 15,
+    "order": 28,
     "text": "ui_pv_namegroesse",
     "type": "slider",
     "min": 40,
@@ -371,17 +792,8 @@
     "value": 100,
     "condition": "inhalt.value == 'name'"
    },
-   "nameabstand": {
-    "order": 16,
-    "text": "ui_pv_nameabstand",
-    "type": "slider",
-    "min": -10,
-    "max": 40,
-    "value": 0,
-    "condition": "inhalt.value == 'name'"
-   },
    "namedreh": {
-    "order": 17,
+    "order": 29,
     "text": "ui_pv_namedreh",
     "type": "slider",
     "min": -45,
@@ -390,14 +802,14 @@
     "condition": "inhalt.value == 'name'"
    },
    "namegross": {
-    "order": 18,
+    "order": 30,
     "text": "ui_pv_namegross",
     "type": "bool",
     "value": false,
     "condition": "inhalt.value == 'name'"
    },
    "namefarbe": {
-    "order": 19,
+    "order": 31,
     "text": "ui_pv_namefarbe",
     "type": "combo",
     "value": "weiss",
@@ -418,14 +830,14 @@
     "condition": "inhalt.value == 'name'"
    },
    "namefarbe2": {
-    "order": 20,
+    "order": 32,
     "text": "ui_pv_namefarbe2",
     "type": "color",
     "value": "1 0.85 0.4",
     "condition": "inhalt.value == 'name' && namefarbe.value == 'eigen'"
    },
    "nameeffekt": {
-    "order": 21,
+    "order": 33,
     "text": "ui_pv_nameeffekt",
     "type": "combo",
     "value": "schatten",
@@ -450,14 +862,14 @@
     "condition": "inhalt.value == 'name'"
    },
    "nametakt": {
-    "order": 22,
+    "order": 34,
     "text": "ui_pv_nametakt",
     "type": "bool",
     "value": true,
     "condition": "inhalt.value == 'name'"
    },
    "groesse": {
-    "order": 23,
+    "order": 35,
     "text": "ui_pv_groesse",
     "type": "slider",
     "min": 40,
@@ -465,7 +877,7 @@
     "value": 100
    },
    "puls": {
-    "order": 24,
+    "order": 36,
     "text": "ui_pv_puls",
     "type": "slider",
     "min": 0,
@@ -473,18 +885,135 @@
     "value": 100
    },
    "welle": {
-    "order": 25,
+    "order": 37,
     "text": "ui_pv_welle",
     "type": "bool",
     "value": true
    },
+   "g_schrift": {
+    "text": "ui_pv_g_schrift",
+    "type": "group",
+    "order": 38
+   },
+   "schrift": {
+    "order": 39,
+    "text": "ui_pv_schrift",
+    "type": "combo",
+    "value": "modern",
+    "options": [
+     {
+      "label": "ui_pv_schrift_modern",
+      "value": "modern"
+     },
+     {
+      "label": "ui_pv_schrift_flexrund",
+      "value": "flexrund"
+     },
+     {
+      "label": "ui_pv_schrift_flexbreit",
+      "value": "flexbreit"
+     },
+     {
+      "label": "ui_pv_schrift_flexschmal",
+      "value": "flexschmal"
+     },
+     {
+      "label": "ui_pv_schrift_unbounded",
+      "value": "unbounded"
+     },
+     {
+      "label": "ui_pv_schrift_fredoka",
+      "value": "fredoka"
+     },
+     {
+      "label": "ui_pv_schrift_bungee",
+      "value": "bungee"
+     },
+     {
+      "label": "ui_pv_schrift_pacifico",
+      "value": "pacifico"
+     },
+     {
+      "label": "ui_pv_schrift_monocraft",
+      "value": "monocraft"
+     },
+     {
+      "label": "ui_pv_schrift_jetbrains",
+      "value": "jetbrains"
+     },
+     {
+      "label": "ui_pv_schrift_rund",
+      "value": "rund"
+     },
+     {
+      "label": "ui_pv_schrift_klassisch",
+      "value": "klassisch"
+     },
+     {
+      "label": "ui_pv_schrift_technik",
+      "value": "technik"
+     },
+     {
+      "label": "ui_pv_schrift_locker",
+      "value": "locker"
+     },
+     {
+      "label": "ui_pv_schrift_geraet",
+      "value": "geraet"
+     },
+     {
+      "label": "ui_pv_schrift_datei",
+      "value": "datei"
+     }
+    ]
+   },
+   "schriftdatei": {
+    "text": "ui_pv_schriftdatei",
+    "type": "file",
+    "fileType": "font",
+    "value": "",
+    "condition": "schrift.value == 'datei'",
+    "order": 40
+   },
+   "schriftgeraet": {
+    "text": "ui_pv_schriftgeraet",
+    "type": "textinput",
+    "value": "",
+    "condition": "schrift.value == 'geraet'",
+    "order": 41
+   },
+   "schriftdicke": {
+    "order": 42,
+    "text": "ui_pv_schriftdicke",
+    "type": "slider",
+    "min": 300,
+    "max": 900,
+    "step": 100,
+    "value": 800
+   },
+   "nameabstand": {
+    "order": 43,
+    "text": "ui_pv_nameabstand",
+    "type": "slider",
+    "min": -10,
+    "max": 40,
+    "value": 0,
+    "condition": "inhalt.value == 'name'"
+   },
+   "titelschrift": {
+    "text": "ui_pv_titelschrift",
+    "type": "bool",
+    "value": true,
+    "condition": "titel.value == true",
+    "order": 44
+   },
    "g_dreiecke": {
-    "order": 26,
+    "order": 45,
     "text": "ui_pv_g_dreiecke",
     "type": "group"
    },
    "dreiecke": {
-    "order": 27,
+    "order": 46,
     "text": "ui_pv_dreiecke",
     "type": "slider",
     "min": 0,
@@ -492,7 +1021,7 @@
     "value": 50
    },
    "dreieckart": {
-    "order": 28,
+    "order": 47,
     "text": "ui_pv_dreieckart",
     "type": "combo",
     "value": "solid",
@@ -513,7 +1042,7 @@
     "condition": "dreiecke.value > 0"
    },
    "dreiecklinie": {
-    "order": 29,
+    "order": 48,
     "text": "ui_pv_dreiecklinie",
     "type": "slider",
     "min": 30,
@@ -522,7 +1051,7 @@
     "condition": "dreiecke.value > 0 && dreieckart.value != 'solid'"
    },
    "dreieckende": {
-    "order": 30,
+    "order": 49,
     "text": "ui_pv_dreieckende",
     "type": "slider",
     "min": 0,
@@ -531,7 +1060,7 @@
     "condition": "dreiecke.value > 0"
    },
    "dreieckgroesse": {
-    "order": 31,
+    "order": 50,
     "text": "ui_pv_dreieckgroesse",
     "type": "slider",
     "min": 30,
@@ -540,7 +1069,7 @@
     "condition": "dreiecke.value > 0"
    },
    "tempo": {
-    "order": 32,
+    "order": 51,
     "text": "ui_pv_tempo",
     "type": "slider",
     "min": 0,
@@ -549,18 +1078,18 @@
     "condition": "dreiecke.value > 0"
    },
    "hintendreiecke": {
-    "order": 33,
+    "order": 52,
     "text": "ui_pv_hintendreiecke",
     "type": "bool",
     "value": true
    },
    "g_balken": {
-    "order": 34,
+    "order": 53,
     "text": "ui_pv_g_balken",
     "type": "group"
    },
    "balkenart": {
-    "order": 35,
+    "order": 54,
     "text": "ui_pv_balkenart",
     "type": "combo",
     "value": "dicht",
@@ -580,7 +1109,7 @@
     ]
    },
    "balken": {
-    "order": 36,
+    "order": 55,
     "text": "ui_pv_balken",
     "type": "slider",
     "min": 20,
@@ -589,12 +1118,12 @@
     "condition": "balkenart.value != 'aus'"
    },
    "g_blitz": {
-    "order": 37,
+    "order": 56,
     "text": "ui_pv_g_blitz",
     "type": "group"
    },
    "blitz": {
-    "order": 38,
+    "order": 57,
     "text": "ui_pv_blitz",
     "type": "slider",
     "min": 0,
@@ -602,27 +1131,27 @@
     "value": 60
    },
    "seiten": {
-    "order": 39,
+    "order": 58,
     "text": "ui_pv_seiten",
     "type": "bool",
     "value": true,
     "condition": "blitz.value > 0"
    },
    "immer": {
-    "order": 40,
+    "order": 59,
     "text": "ui_pv_immer",
     "type": "bool",
     "value": false,
     "condition": "blitz.value > 0"
    },
    "titel": {
-    "order": 41,
+    "order": 60,
     "text": "ui_pv_titel",
     "type": "bool",
     "value": true
    },
    "maus": {
-    "order": 42,
+    "order": 61,
     "text": "ui_pv_maus",
     "type": "slider",
     "min": 0,

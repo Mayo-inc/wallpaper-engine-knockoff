@@ -5,6 +5,8 @@
  *   - Balken rund ums Logo folgen der Musik
  *   - Hintergrund: das Bild der laufenden osu!-Beatmap (oder das Cover), abgedunkelt und auf Wunsch unscharf
  *   - Auf dem Logo: das Astrie-A oder ein eigener Name mit bis zu vier Wörtern
+ *   - Auf Wunsch im Stil von Material 3 Expressive (Regler „m3…“, Formen und Farben aus material.js)
+ *   - Schriften: mitgelieferte (schrift/), eine auf dem Gerät installierte oder eine eigene Datei
  *   - Kiai: auf jedem Beat ein kurzer weißer Blitz im Logo und an den Seiten, höchstens 3 pro Sekunde
  *
  * Läuft auch in Wallpaper Engine, dann ohne Kiai und mit einem aus dem Bass erkannten Takt. */
@@ -14,6 +16,7 @@
     const g = leinwand.getContext('2d', { alpha: false });
     const TAU = Math.PI * 2;
     const klemm = (w, a, b) => Math.max(a, Math.min(b, w));
+    const M = window.Material;
 
     // ------------------------------------------------------------------ Einstellungen
 
@@ -23,15 +26,20 @@
         inhalt: 'a', name: 'Astrie OS', namezeilen: 'auto', schrift: 'modern', schriftdicke: 800, namegroesse: 100, namedreh: 0, nameabstand: 0,
         namegross: false, namefarbe: 'weiss', namefarbe2: '1 0.85 0.4', nameeffekt: 'schatten', nametakt: true,
         dreieckart: 'solid', dreiecklinie: 100, dreieckende: 45, dreiecke: 50, dreieckgroesse: 100, tempo: 100, hintendreiecke: true, balkenart: 'dicht', balken: 100,
-        blitz: 60, seiten: true, immer: false, titel: true, maus: 40
+        blitz: 60, seiten: true, immer: false, titel: true, maus: 40,
+        schriftdatei: '', schriftgeraet: '', titelschrift: true,
+        m3: false, m3form: 'wechsel', m3formen: 'gemischt', m3wechsel: 'takt', m3feder: 65, m3dreh: 50, m3schatten: true, m3rand: 'ton', m3palette: 'ausdruck', m3modus: 'dunkel',
+        m3teile: 'formen', m3balken: 'pillen', m3karte: true, m3dicke: 60
     };
     window.wallpaperPropertyListener = {
         applyUserProperties(p) {
             for (const [k, v] of Object.entries(p)) if (k in e) e[k] = v.value;
             bildHolen();
+            schriftLaden();
             schriftMass = null;
             farbenSetzen();
             dreieckeSetzen();
+            if (e.m3) logoForm(e.m3form === 'wechsel' ? M.AUSWAHL[e.m3formen].includes(lf.b) ? lf.b : zufallsForm() : e.m3form);
         }
     };
 
@@ -49,6 +57,9 @@
         if (e.farben === 'material') basis = hexRgb(material);
         else if (e.farben === 'eigen') basis = weRgb(e.farbe);
         else if (e.farben === 'bild') basis = liedbild.farbe || hexRgb(material);
+        F.text = [255, 255, 255];
+        warDunkel = istDunkel();
+        if (e.m3 && e.m3palette !== 'aus') { farbenM3(basis); hintergrundBild = null; return; }
         // Sehr helle Farben abdunkeln, sonst geht das weiße Logo unter.
         const hell = (basis[0] * 0.3 + basis[1] * 0.59 + basis[2] * 0.11) / 255;
         F.logo = hell > 0.52 ? mischen(basis, [0, 0, 0], (hell - 0.52) * 1.5) : basis;
@@ -57,7 +68,31 @@
         F.stufen = [mischen(F.logo, F.logoTief, 0.45), F.logo, mischen(F.logo, F.hell, 0.35), mischen(F.logo, F.hell, 0.15)].map(c => css(c));
         F.grund = mischen(F.logo, [10, 7, 16], e.hintergrund === 'verlauf' ? 0.62 : 0.86);
         F.tief = mischen(F.logo, [8, 6, 13], 0.93);
+        F.bunt = [F.hell, mischen(F.logo, F.hell, 0.5), F.hell];
+        F.zweit = F.logoTief;
+        F.karte = mischen(F.logo, [12, 8, 18], 0.75);
+        F.aufHell = mischen(F.logo, [12, 8, 18], 0.8);
+        F.hinten = [css(F.logo, 0.1), css(F.hell, 0.06), css(F.logo, 0.16)];
         hintergrundBild = null;
+    }
+    const istDunkel = () => e.m3modus === 'dunkel' || e.m3modus === 'zeit' && (new Date().getHours() < 7 || new Date().getHours() >= 19);
+    let warDunkel = true;
+    /** Farbtöne wie Material You: Haupt-, Neben- und dritte Farbe in festen Helligkeiten */
+    function farbenM3(basis) {
+        const [, , h] = M.zuLch(basis), pal = M.PALETTE[e.m3palette] || M.PALETTE.ausdruck, d = warDunkel;
+        const ton = (i, L, mal = 1) => M.lch(L, pal[i][1] * mal, h + pal[i][0] * Math.PI / 180);
+        F.logo = ton(0, 0.55);
+        F.logoTief = ton(0, 0.43);
+        F.hell = d ? ton(0, 0.84) : ton(0, 0.46);
+        F.stufen = [ton(0, 0.49), ton(1, 0.56), ton(2, 0.55), ton(0, 0.6), ton(2, 0.48)].map(c => css(c));
+        F.bunt = [F.hell, d ? ton(1, 0.79) : ton(1, 0.54), d ? ton(2, 0.81) : ton(2, 0.53)];
+        F.zweit = d ? ton(2, 0.45) : ton(2, 0.8);
+        F.grund = d ? ton(0, 0.25, 0.45) : ton(0, 0.93, 0.3);
+        F.tief = d ? ton(2, 0.14, 0.3) : ton(2, 0.965, 0.15);
+        F.text = d ? [255, 255, 255] : ton(0, 0.24, 0.5);
+        F.karte = d ? ton(0, 0.29, 0.4) : ton(0, 0.9, 0.35);
+        F.aufHell = d ? ton(0, 0.26) : ton(0, 0.98, 0.1);
+        F.hinten = [css(ton(0, d ? 0.5 : 0.8), 0.3), css(ton(1, d ? 0.46 : 0.84), 0.3), css(ton(2, d ? 0.48 : 0.82), 0.34)];
     }
 
     // ------------------------------------------------------------------ Bild zum Lied
@@ -166,6 +201,7 @@
         takt.laenge = klemm(laenge || 500, 200, 2000);
         takt.erster = erster;
         takt.nr++;
+        if (e.m3) formTakt(erster);
         if (e.welle && wellen.length < 5) wellen.push({ um: takt.um, stark: takt.spielt ? (erster ? 1 : 0.55) : 0.3 });
         // Höchstens 3 Blitze pro Sekunde, auch bei sehr schnellen Liedern (Schutz bei Lichtempfindlichkeit).
         if (takt.spielt && (takt.kiai || e.immer) && e.blitz > 0 && jetzt - blitzUm >= 334) {
@@ -189,11 +225,60 @@
         bassSchnitt += (bass - bassSchnitt) * 0.1;
     }
 
-    const lied = { titel: '', kuenstler: '', um: -1e9 };
+    const lied = { titel: '', kuenstler: '', um: -1e9, ort: 0, dauer: 0, ortUm: 0, an: false };
     window.wallpaperRegisterMediaPropertiesListener?.(m => {
         if (m.title === lied.titel && m.artist === lied.kuenstler) return;
         Object.assign(lied, { titel: m.title, kuenstler: m.artist, um: performance.now() });
     });
+
+    window.wallpaperRegisterMediaTimelineListener?.(m => { lied.ort = m.position; lied.dauer = m.duration; lied.ortUm = performance.now(); });
+    window.wallpaperRegisterMediaPlaybackListener?.(m => {
+        const an = m.state === 1, jetzt = performance.now();
+        if (lied.an && !an) lied.ort += (jetzt - lied.ortUm) / 1000;
+        lied.an = an;
+        lied.ortUm = jetzt;
+    });
+    const fortschritt = jetzt => lied.dauer ? klemm((lied.ort + (lied.an ? (jetzt - lied.ortUm) / 1000 : 0)) / lied.dauer, 0, 1) : 0;
+
+    // ------------------------------------------------------------------ Expressive: das Logo als Form
+
+    const lf = { a: 'cookie9', b: 'cookie9', t: 1, tV: 0, tZ: 1, s: 1, sV: 0, sZ: 1, w: 0, liste: null, um: 0, innen: 0.9 };
+    const radien = new Float32Array(M.PUNKTE).fill(1);
+    function zufallsForm() {
+        const l = M.AUSWAHL[e.m3formen] || M.AUSWAHL.gemischt;
+        let n;
+        do n = l[Math.floor(Math.random() * l.length)]; while (l.length > 1 && n === lf.b);
+        return n;
+    }
+    function logoForm(ziel, kraft = 1) {
+        if (!M.FORM[ziel] || ziel === lf.b) return;
+        lf.liste = lf.t < 0.98 ? radien.slice() : null;       // mitten im Verwandeln: von der jetzigen Mischung aus weiter
+        Object.assign(lf, { a: lf.b, b: ziel, t: 0, tV: 0, um: performance.now() });
+        lf.sV += 1.6 * kraft;
+    }
+    function formTakt(erster) {
+        if (e.m3form !== 'wechsel') return;
+        if (!takt.spielt) { if (e.m3wechsel !== 'kiai' && performance.now() - lf.um > 5500) logoForm(zufallsForm(), 0.5); return; }
+        if (e.m3wechsel === 'beat' || takt.kiai || e.m3wechsel === 'takt' && erster || e.m3wechsel === 'zeit' && performance.now() - lf.um > 7500) logoForm(zufallsForm());
+    }
+    function logoRechnen(dt, schlag) {
+        M.federn(lf, 't', dt, e.m3feder);
+        M.federn(lf, 's', dt, e.m3feder);
+        // Ein Herz auf dem Kopf ist keins mehr: Es wiegt sich nur
+        if (lf.b === 'herz') lf.w += (Math.round(lf.w / TAU) * TAU + Math.sin(performance.now() / 1100) * 0.16 * Math.min(1, e.m3dreh / 50) - lf.w) * (1 - Math.exp(-dt * 5));
+        else lf.w += dt * e.m3dreh / 100 * (0.25 + musik.laut * 0.5 + schlag * 0.9);
+        const a = lf.liste || M.FORM[lf.a], b = M.FORM[lf.b];
+        let min = 9;
+        for (let i = 0; i < M.PUNKTE; i++) { radien[i] = a[i] + (b[i] - a[i]) * lf.t; if (radien[i] < min) min = radien[i]; }
+        lf.innen += (klemm(min, 0.62, 1) - lf.innen) * Math.min(1, dt * 8);      // so viel Platz hat der Name
+    }
+    /** Abstand vom Rand der Form zur Mitte, in Richtung w */
+    const randBei = w => { const p = (((w - lf.w) / TAU % 1) + 1) % 1 * M.PUNKTE, i = Math.floor(p) % M.PUNKTE; return radien[i] + (radien[(i + 1) % M.PUNKTE] - radien[i]) * (p - Math.floor(p)); };
+    /** Umriss des Logos: Kreis, oder mit Expressive die Form */
+    function logoPfad(mx, my, r, mehr = 0) {
+        g.beginPath();
+        if (e.m3) M.pfad(g, radien, mx, my, r * lf.s, lf.w + mehr); else g.arc(mx, my, r, 0, TAU);
+    }
 
     // ------------------------------------------------------------------ Dreiecke
 
@@ -221,6 +306,19 @@
             const deckung = klemm(ende > 0 ? mitte / ende : 1, 0, 1) * klemm((1.12 - mitte) / 0.16, 0, 1);
             if (deckung <= 0.01) continue;
             g.globalAlpha = deckung * deckung * (3 - 2 * deckung);
+            const form = e.m3 && (e.m3teile === 'formen' || e.m3teile === 'gemischt' && d.t * 13 % 1 < 0.5);
+            if (form) {
+                const namen = M.AUSWAHL[e.m3formen] || M.AUSWAHL.gemischt, pfad = M.PFAD[namen[Math.floor(d.t * 97 % 1 * namen.length)]];
+                const gr2 = s * 0.46, w = d.t * 40 + (d.t < 0.5 ? -1 : 1) * d.y * 2.2, c = Math.cos(w) * gr2, si = Math.sin(w) * gr2, f = farbe[Math.floor(d.t * farbe.length)];
+                g.setTransform(c, si, -si, c, mx, my + s * 0.55);
+                if (e.dreieckart === 'umriss' || e.dreieckart === 'gemischt' && d.t * 7 % 1 < 0.5) {
+                    g.strokeStyle = linie || f;
+                    g.lineWidth = Math.max(1, masse * 0.007 * e.dreiecklinie / 100) / gr2;
+                    g.stroke(pfad);
+                } else { g.fillStyle = f; g.fill(pfad); }
+                g.setTransform(1, 0, 0, 1, 0, 0);
+                continue;
+            }
             g.beginPath();
             g.moveTo(mx, my);
             g.lineTo(mx + s * 0.577, my + s);
@@ -271,6 +369,7 @@
 
     function balkenZeichnen(mx, my, r, dt, jetzt) {
         if (e.balkenart === 'aus') return;
+        if (e.m3 && e.m3balken !== 'normal') { balkenM3(mx, my, r, dt, jetzt); return; }
         // Balken wandern langsam ums Logo, so schlägt der Bass nicht immer an derselben Stelle aus.
         musik.versatzUhr += dt;
         while (musik.versatzUhr > 0.05) { musik.versatzUhr -= 0.05; musik.versatz = (musik.versatz + 1) % BALKEN; }
@@ -289,9 +388,57 @@
             if (l < 1.5) continue;
             const w = (i / BALKEN + k / runden) * TAU, c = Math.cos(w), s = Math.sin(w);
             g.setTransform(c, s, -s, c, mx, my);
-            g.fillRect(r * 0.96, -halb, l, halb * 2);
+            g.fillRect(r * (e.m3 ? randBei(w) * 0.96 : 0.96), -halb, l, halb * 2);
         }
         g.setTransform(1, 0, 0, 1, 0, 0);
+    }
+
+    const STAEBE = 72, hoeheM3 = new Float32Array(STAEBE / 2);
+    /** Expressive-Balken: wenige dicke, rund und links wie rechts gleich. Sie schmiegen sich an die Form. */
+    function balkenM3(mx, my, r, dt, jetzt) {
+        const still = jetzt - musik.zuletzt > 400 || !takt.spielt, auf = 1 - Math.exp(-dt * 26), ab = 1 - Math.exp(-dt * 6);
+        for (let i = 0; i < STAEBE / 2; i++) {
+            const b = i * 1.6, j = Math.floor(b), ziel = still ? 0 : Math.max(roh[j], roh[j + 1]) * (takt.kiai ? 1.2 : 1);
+            hoeheM3[i] += (ziel - hoeheM3[i]) * (ziel > hoeheM3[i] ? auf : ab);
+        }
+        const weg = (e.m3schatten ? 1.24 : 1.1) * lf.s, dick = r * 0.052;
+        if (e.m3balken === 'welle') {
+            // Welliger Ring wie die Fortschrittsanzeige: bunt bis zur Stelle im Lied, danach leise und glatt
+            const bis = lied.dauer ? fortschritt(jetzt) : 1, R = r * (e.m3schatten ? 1.42 : 1.3), hub = r * (0.02 + musik.laut * 0.09) * e.balken / 100 * (still ? 0.35 : 1), n = 18;
+            const stueck = (von, nach, wellig) => {
+                g.beginPath();
+                for (let k = 0, zahl = Math.max(2, Math.ceil((nach - von) * 260)); k <= zahl; k++) {
+                    const w = (von + (nach - von) * k / zahl) * TAU - TAU / 4, ra = R + (wellig ? Math.sin(w * n - jetzt / 320) * hub : 0);
+                    g.lineTo(mx + Math.cos(w) * ra, my + Math.sin(w) * ra);
+                }
+                g.stroke();
+            };
+            g.lineCap = g.lineJoin = 'round';
+            g.lineWidth = dick;
+            if (bis < 0.985) { g.strokeStyle = css(F.hell, 0.25); stueck(bis + 0.015, 0.985, false); }
+            if (bis > 0.004) { g.strokeStyle = css(F.hell); stueck(0, bis, true); }
+            return;
+        }
+        const lang = r * 0.75 * e.balken / 100;
+        g.lineCap = 'round';
+        g.lineWidth = dick;
+        for (let f = 0; f < 3; f++) {
+            g[e.m3balken === 'punkte' ? 'fillStyle' : 'strokeStyle'] = css(F.bunt[f]);
+            g.beginPath();
+            for (let i = 0; i < STAEBE / 2; i++) {
+                if (Math.floor(i / 4) % 3 !== f) continue;
+                const l = hoeheM3[i] * lang;
+                for (const seite of [1, -1]) {
+                    const w = TAU / 4 + seite * (i + 0.5) / STAEBE * TAU, c = Math.cos(w), s = Math.sin(w), a = r * (randBei(w) * weg + 0.04);
+                    if (e.m3balken === 'punkte') {
+                        const d = a + l * 0.7, p = dick * (0.35 + hoeheM3[i] * 0.75);
+                        g.moveTo(mx + c * d + p, my + s * d);
+                        g.arc(mx + c * d, my + s * d, p, 0, TAU);
+                    } else { g.moveTo(mx + c * a, my + s * a); g.lineTo(mx + c * (a + l + 0.1), my + s * (a + l + 0.1)); }
+                }
+            }
+            if (e.m3balken === 'punkte') g.fill(); else g.stroke();
+        }
     }
 
     function astrieA(mx, my, r) {
@@ -317,7 +464,36 @@
         modern: 'system-ui, "Segoe UI", Roboto, sans-serif', rund: '"Arial Rounded MT Bold", "Nunito", "Quicksand", "Varela Round", ui-rounded, system-ui, sans-serif',
         klassisch: 'Georgia, "Times New Roman", serif', technik: 'ui-monospace, "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace', locker: '"Comic Sans MS", "Comic Neue", cursive'
     };
-    const schriftart = px => `${e.schriftdicke} ${px}px ${SCHRIFT[e.schrift] || SCHRIFT.modern}`;
+    /** Mitgelieferte Schriften (schrift/OFL.txt): Datei und erlaubte Dicken */
+    const DATEI = {
+        flexrund: ['GoogleSansFlex-Rund', 300, 900], flexbreit: ['GoogleSansFlex-Breit', 300, 900], flexschmal: ['GoogleSansFlex-Schmal', 300, 900], unbounded: ['Unbounded', 200, 900],
+        fredoka: ['Fredoka', 300, 700], bungee: ['Bungee'], pacifico: ['Pacifico'], monocraft: ['Monocraft'], jetbrains: ['JetBrainsMono-ExtraBold']
+    };
+    const geladen = new Map();                       // Adresse → Name der Schrift, sobald sie da ist
+    /** Holt nur die gewählte Schrift. Bis sie da ist (oder wenn sie kaputt ist), gilt „Modern“. */
+    async function schriftLaden() {
+        const d = DATEI[e.schrift], adresse = d ? `schrift/${d[0]}.woff2` : e.schrift === 'datei' ? e.schriftdatei : '';
+        if (!adresse || geladen.has(adresse)) return;
+        const name = `Puls${geladen.size}`;
+        geladen.set(adresse, '');
+        try {
+            let quelle;
+            try { const a = await fetch(d ? adresse : `file:///${adresse}`); if (!a.ok) throw new Error(); quelle = await a.arrayBuffer(); }
+            catch { quelle = `url("${d ? adresse : `file:///${adresse}`}")`; }        // Wallpaper Engine: dort darf fetch keine Dateien lesen
+            const art = new FontFace(name, quelle, d?.[1] ? { weight: `${d[1]} ${d[2]}` } : {});
+            await art.load();
+            document.fonts.add(art);
+            geladen.set(adresse, name);
+            schriftMass = null;
+        } catch (fehler) { console.warn('Schrift:', adresse, fehler); }
+    }
+    function schriftFamilie() {
+        if (e.schrift === 'geraet') { const n = String(e.schriftgeraet).replace(/["\\;{}]/g, '').trim(); return n ? `"${n}", ${SCHRIFT.modern}` : SCHRIFT.modern; }
+        const d = DATEI[e.schrift], name = geladen.get(d ? `schrift/${d[0]}.woff2` : e.schrift === 'datei' ? e.schriftdatei : '');
+        return name ? `${name}, ${SCHRIFT.modern}` : SCHRIFT[e.schrift] || SCHRIFT.modern;
+    }
+    const schriftart = (px, dicke = e.schriftdicke) => `${dicke} ${px}px ${schriftFamilie()}`;
+    const titelart = (px, dicke) => e.titelschrift ? schriftart(px, Math.min(dicke, 700)) : `${dicke} ${px}px system-ui, sans-serif`;
     /** Höchstens vier Wörter, jedes höchstens 16 Zeichen */
     const woerter = () => {
         const w = String(e.name).trim().split(/\s+/).filter(Boolean).slice(0, 4).map(x => [...x].slice(0, 16).join(''));
@@ -388,9 +564,11 @@
             });
         } else {
             const m = schriftMass || nameMessen(), px = r * 0.86 / m.r * 100 * Math.min(1.6, e.namegroesse / 100), k = px / 100;
-            g.font = schriftart(px);
+            // Expressive: Im Takt wird die Schrift dicker (geht mit Schriften, die jede Dicke können)
+            const dicker = e.m3 && DATEI[e.schrift]?.[1] ? Math.round(schlag * e.m3dicke / 100 * 14) * 25 : 0;
+            g.font = schriftart(px, dicker ? klemm(e.schriftdicke - 150 + dicker, 300, 900) : e.m3 && e.m3dicke && DATEI[e.schrift]?.[1] ? Math.max(300, e.schriftdicke - 150) : e.schriftdicke);
             abstand(px);
-            g.textAlign = 'left';
+            g.textAlign = 'center';
             let nr = 0;
             m.zeilen.forEach((z, i) => {
                 let x = -z.b * k / 2;
@@ -398,7 +576,7 @@
                 for (const wort of z.w) {
                     // Die Wörter hüpfen der Reihe nach, bei jedem Beat ein anderes
                     const dran = e.nametakt && takt.nr % Math.max(1, m.zeilen.reduce((s, q) => s + q.w.length, 0)) === nr++;
-                    stift(wort.t, x, y - (dran ? schlag * px * 0.16 : 0), px);
+                    stift(wort.t, x + wort.b * k / 2, y - (dran ? schlag * px * 0.16 : 0), px);
                     x += (wort.b + m.luecke) * k;
                 }
             });
@@ -419,6 +597,49 @@
         }
     }
 
+    const kuerzen = (t, b) => { if (g.measureText(t).width <= b) return t; let n = t.length; while (n > 1 && g.measureText(`${t.slice(0, n)}…`).width > b) n--; return `${t.slice(0, n)}…`; };
+    let wellig = 0, hoch = 0;
+    /** Expressive-Karte mit Titel und welligem Fortschritt */
+    function karteZeichnen(jetzt, k, dt) {
+        const h = k * 0.1, b = Math.min(B * 0.8, k * 0.58), auf = 1 - (1 - klemm((jetzt - lied.um) / 500, 0, 1)) ** 3;
+        const x = (B - b) / 2, y = H - k * 0.135 - h + (1 - auf) * h, kx = x + h * 0.55, ky = y + h / 2, q = h * 0.11;
+        g.globalAlpha = auf;
+        g.fillStyle = css(F.karte);
+        g.beginPath();
+        g.roundRect(x, y, b, h, h * 0.36);
+        g.fill();
+        g.fillStyle = css(F.hell);
+        g.beginPath();
+        M.pfad(g, M.FORM.cookie9, kx, ky, h * 0.3 * (1 + musik.laut * 0.2), jetzt / 1600);
+        g.fill();
+        g.fillStyle = css(F.aufHell);
+        g.beginPath();
+        if (lied.an) { g.rect(kx - q, ky - q, q * 0.7, q * 2); g.rect(kx + q * 0.3, ky - q, q * 0.7, q * 2); } else { g.moveTo(kx - q * 0.7, ky - q); g.lineTo(kx + q, ky); g.lineTo(kx - q * 0.7, ky + q); }
+        g.fill();
+        const tx = x + h * 1.05, tb = b - h * 1.4;
+        g.textAlign = 'left';
+        g.textBaseline = 'alphabetic';
+        g.font = titelart(h * 0.235, 700);
+        g.fillStyle = css(F.text);
+        const titel = kuerzen(lied.titel, tb), breite = g.measureText(titel).width;
+        g.fillText(titel, tx, y + h * 0.4);
+        g.font = titelart(h * 0.17, 500);
+        g.fillStyle = css(F.text, 0.65);
+        if (lied.kuenstler && tb - breite > h * 0.8) g.fillText(kuerzen(lied.kuenstler, tb - breite - h * 0.15), tx + breite + h * 0.14, y + h * 0.4);
+        const ly = y + h * 0.7, ende = tx + tb * fortschritt(jetzt);
+        wellig += ((lied.an ? 1 : 0) - wellig) * Math.min(1, dt * 5);      // wird beim Anhalten glatt
+        g.lineCap = 'round';
+        g.lineWidth = h * 0.055;
+        g.strokeStyle = css(F.text, 0.22);
+        if (ende + h * 0.12 < tx + tb) { g.beginPath(); g.moveTo(ende + h * 0.12, ly); g.lineTo(tx + tb, ly); g.stroke(); }
+        g.strokeStyle = css(F.hell);
+        g.beginPath();
+        const hub = h * 0.05 * wellig * (1 + musik.laut), lang = h * 0.36;
+        for (let p = tx; p <= ende; p += 3) g.lineTo(p, ly + Math.sin((p - tx) / lang * TAU - jetzt / 260) * hub);
+        g.stroke();
+        g.globalAlpha = 1;
+    }
+
     let zuletzt = 0;
     function bild(jetzt) {
         requestAnimationFrame(bild);
@@ -436,17 +657,27 @@
         const seit = (jetzt - takt.um) / 1000, klein = Math.min(B, H * 1.1);
         // Schnell hoch, weich zurück. Schnelle Lieder klingen schneller ab.
         const schlag = Math.min(1, seit / 0.03) * Math.exp(-seit * (takt.laenge < 400 ? 8 : 5.5)) * (takt.erster ? 1 : 0.65) * (takt.kiai ? 1.5 : 1) * (takt.spielt ? 1 : 0.35);
-        const r = klein * 0.2 * e.groesse / 100 * (1 + (schlag * 0.07 + musik.laut * 0.05) * e.puls / 100);
-        const mx = B / 2 - maus.x * e.maus / 100 * B * 0.03, my = H / 2 - maus.y * e.maus / 100 * H * 0.03;
+        // Mit Musik-Karte rückt das Logo etwas hoch und wird kleiner, damit sich beide nicht überdecken
+        const karte = e.m3 && e.m3karte && e.titel && lied.titel && B > H * 0.8;
+        hoch += ((karte ? 1 : 0) - hoch) * weich;
+        const r = klein * 0.2 * (1 - hoch * 0.1) * e.groesse / 100 * (1 + (schlag * 0.07 + musik.laut * 0.05) * e.puls / 100);
+        const mx = B / 2 - maus.x * e.maus / 100 * B * 0.03, my = H * (0.5 - hoch * 0.085) - maus.y * e.maus / 100 * H * 0.03;
+        if (e.m3) logoRechnen(dt, schlag);
+        if (e.m3 && e.m3modus === 'zeit' && istDunkel() !== warDunkel) farbenSetzen();
         const schub = e.tempo / 100 * (1 + musik.laut * 4 + schlag * 3 + (takt.kiai ? 1.5 : 0));
 
         g.drawImage(grund(), 0, 0, B, H);
         bildZeichnen(jetzt, schlag);
-        if (hinten.length) dreieckeZeichnen(hinten, -maus.x * e.maus / 100 * B * 0.015, 0, B, H, klein, [css(F.logo, 0.1), css(F.hell, 0.06), css(F.logo, 0.16)], dt, schub * 0.7, css(F.hell, 0.28));
+        if (hinten.length) dreieckeZeichnen(hinten, -maus.x * e.maus / 100 * B * 0.015, 0, B, H, klein, F.hinten, dt, schub * 0.7, css(F.hell, 0.28));
 
         const blitzAlter = (jetzt - blitzUm) / 1000, blitz = blitzAlter < 0.6 ? Math.exp(-blitzAlter * 8) * e.blitz / 100 : 0;
         if (blitz > 0.01 && e.seiten) seitenBlitz(blitz * 0.55);
 
+        if (e.m3 && e.m3schatten) {                   // zweite Form dahinter, dreht sich gegen die erste
+            g.fillStyle = css(F.zweit);
+            logoPfad(mx, my, r * 1.14, -2 * lf.w);
+            g.fill();
+        }
         balkenZeichnen(mx, my, r, dt, jetzt);
 
         for (let i = wellen.length - 1; i >= 0; i--) {
@@ -454,39 +685,43 @@
             if (a >= 1) { wellen.splice(i, 1); continue; }
             g.strokeStyle = css(F.hell, (1 - a) ** 2 * 0.5 * w.stark);
             g.lineWidth = Math.max(1, r * 0.05 * (1 - a));
-            g.beginPath();
-            g.arc(mx, my, r * (1 + a * 0.55), 0, TAU);
+            logoPfad(mx, my, r * (1 + a * 0.55));
             g.stroke();
         }
 
         // Logo: Scheibe, Dreiecke darin, Blitz, weißer Rand
         g.save();
-        g.beginPath();
-        g.arc(mx, my, r, 0, TAU);
+        logoPfad(mx, my, r);
         g.fillStyle = css(F.logoTief);
         g.fill();
         g.clip();
-        dreieckeZeichnen(innen, mx - r, my - r, r * 2, r * 2, r * 2, F.stufen, dt, schub);
-        if (blitz > 0.01) { g.fillStyle = `rgba(255,255,255,${Math.min(0.85, blitz)})`; g.fillRect(mx - r, my - r, r * 2, r * 2); }
+        const R = e.m3 ? r * 1.25 : r;               // Zacken ragen über den Kreis hinaus
+        dreieckeZeichnen(innen, mx - R, my - R, R * 2, R * 2, R * 2, F.stufen, dt, schub);
+        if (blitz > 0.01) { g.fillStyle = `rgba(255,255,255,${Math.min(0.85, blitz)})`; g.fillRect(mx - R, my - R, R * 2, R * 2); }
         g.restore();
-        g.strokeStyle = '#fff';
-        g.lineWidth = r * 0.085;
-        g.beginPath();
-        g.arc(mx, my, r, 0, TAU);
-        g.stroke();
-        if (e.inhalt === 'a') astrieA(mx, my, r);
-        else if (e.inhalt === 'name') nameZeichnen(mx, my, r, schlag, blitz);
+        if (!e.m3 || e.m3rand !== 'keiner') {
+            g.strokeStyle = e.m3 && e.m3rand === 'ton' ? css(F.hell) : '#fff';
+            g.lineWidth = r * (e.m3 ? 0.06 : 0.085);
+            g.lineJoin = 'round';
+            logoPfad(mx, my, r);
+            g.stroke();
+        }
+        const platz = e.m3 ? r * lf.s * Math.min(1, lf.innen * 1.06) : r;
+        if (e.inhalt === 'a') astrieA(mx, my, platz);
+        else if (e.inhalt === 'name') nameZeichnen(mx, my, platz, schlag, blitz);
 
         // Am Handy steht das Lied schon auf der Startseite, dort wäre der Titel hinter den Symbolen.
-        if (e.titel && lied.titel && B > H * 0.8) {
+        if (karte) karteZeichnen(jetzt, klein, dt);
+        else if (e.titel && lied.titel && B > H * 0.8) {
             const a = klemm((jetzt - lied.um) / 600, 0, 1), gr = Math.max(13, klein * 0.026);
             g.textAlign = 'center';
-            g.fillStyle = `rgba(255,255,255,${0.92 * a})`;
-            g.font = `700 ${gr}px system-ui, sans-serif`;
+            g.textBaseline = 'alphabetic';
+            g.fillStyle = css(F.text, 0.92 * a);
+            g.font = titelart(gr, 700);
             const y = Math.min(H - gr * 5.5, my + r * 2.05);
             g.fillText(lied.titel, B / 2, y, B * 0.8);
-            g.fillStyle = `rgba(255,255,255,${0.62 * a})`;
-            g.font = `400 ${gr * 0.78}px system-ui, sans-serif`;
+            g.fillStyle = css(F.text, 0.62 * a);
+            g.font = titelart(gr * 0.78, 400);
             if (lied.kuenstler) g.fillText(lied.kuenstler, B / 2, y + gr * 1.25, B * 0.8);
         }
     }

@@ -19,6 +19,10 @@ rundherum schlagen Balken aus. Bei Kiai blitzt es auf den Beats weiß, höchsten
 
 - **Hintergrund:** das Bild der laufenden Beatmap (oder das Cover), mit Abdunkeln und Unschärfe. Farben auf Wunsch aus dem Bild.
 - **Dreiecke:** gefüllt, als Umriss oder gemischt. Oben blenden sie weich aus.
+- **Material 3 Expressive** (eigener Tab, erst einschalten): Das Logo verwandelt sich im Takt in Cookies, Blumen, Herzen und mehr. Dazu Paletten
+  wie Material You, hell oder dunkel, schwebende Formen, Balken als Pillen, Punkte oder welliger Ring und der Liedtitel als Karte.
+- **Schriften:** neun mitgelieferte (`schrift/`, alle SIL Open Font License), jede auf dem Gerät installierte oder eine eigene Datei.
+  Die eigene Datei braucht ein aktuelles AstrieOS (0.1.10 vom 16.12.2026) und bleibt in deinem Browser.
 - **Logo:** das Astrie-A oder ein eigener Name mit bis zu vier Wörtern: Schrift, Anordnung (auch im Kreis), Farbe, Effekt und mehr.
 
 **Expressive** (`assets/expressive`), im Stil von Material 3 Expressive: Formen wie Cookie, Blume, Sonne und Herz verwandeln sich mit Federung
@@ -41,6 +45,8 @@ Braucht Emscripten, Podman oder Docker. Nur am Wallpaper gearbeitet? Auch dann n
 |---|---|
 | `src/main.cpp` | die Mod: startet und wechselt Wallpaper, Symbole, Tastenkürzel. Neue Wallpaper in der Liste `WALLPAPER` eintragen |
 | `assets/puls-visualizer/`, `assets/expressive/` | die Wallpaper (Canvas, JavaScript) und ihre Regler (`project.json`) |
+| `assets/puls-visualizer/material.js` | Formen und Farbtöne für den Expressive-Stil |
+| `assets/puls-visualizer/schrift/` | mitgelieferte Schriften, SIL Open Font License (`OFL.txt`) |
 | `assets/expressive/schrift/` | Google Sans, SIL Open Font License (`OFL.txt`) |
 | `sdk/astrie.hpp` | Astrie-SDK für C++, Kopie aus AstrieOS |
 | `hallo-cpp/` | Beispiel-Mod aus AstrieOS, gehört nicht zum Paket |
