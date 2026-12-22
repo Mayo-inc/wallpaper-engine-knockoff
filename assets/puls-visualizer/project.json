@@ -60,17 +60,17 @@
     "ui_pv_groesse": "Logo-Größe",
     "ui_pv_puls": "Puls im Takt",
     "ui_pv_welle": "Wellen bei jedem Beat",
-    "ui_pv_g_dreiecke": "Dreiecke",
+    "ui_pv_g_dreiecke": "Dreiecke im Logo",
     "ui_pv_dreiecke": "Anzahl",
     "ui_pv_dreieckart": "Stil",
     "ui_pv_dreieckart_solid": "Gefüllt",
     "ui_pv_dreieckart_umriss": "Umriss",
-    "ui_pv_dreieckart_gemischt": "Gemischt",
+    "ui_pv_dreieckart_gemischt": "Gefüllt und Umriss",
     "ui_pv_dreiecklinie": "Linien-Dicke",
-    "ui_pv_dreieckende": "Oben ausblenden",
+    "ui_pv_dreieckende": "Dreiecke oben ausblenden",
     "ui_pv_dreieckgroesse": "Größe",
     "ui_pv_tempo": "Tempo",
-    "ui_pv_hintendreiecke": "Auch im Hintergrund",
+    "ui_pv_hintendreiecke": "Dreiecke im Hintergrund",
     "ui_pv_g_balken": "Musik-Balken",
     "ui_pv_balkenart": "Balken",
     "ui_pv_balkenart_dicht": "Dicht (5 Runden)",
@@ -158,7 +158,167 @@
     "ui_pv_schrift_datei": "Eigene Datei …",
     "ui_pv_schriftdatei": "Schriftdatei (TTF, OTF, WOFF)",
     "ui_pv_schriftgeraet": "Name der installierten Schrift",
-    "ui_pv_titelschrift": "Auch für den Liedtitel"
+    "ui_pv_titelschrift": "Auch für den Liedtitel",
+    "ui_pv_g_logofarbe": "Logo-Farbe",
+    "ui_pv_logoart": "Füllung",
+    "ui_pv_logoart_passend": "Passend zu den Farben",
+    "ui_pv_logoart_flach": "Einfarbig (eigene Farbe)",
+    "ui_pv_logoart_linear": "Verlauf, gerade",
+    "ui_pv_logoart_radial": "Verlauf, von der Mitte",
+    "ui_pv_logoart_kegel": "Verlauf, im Kreis",
+    "ui_pv_logofarben": "Farben vom Verlauf",
+    "ui_pv_logofarben_passend": "Passend zu den Farben",
+    "ui_pv_logofarben_eigen": "Eigene Farben",
+    "ui_pv_logofarben_sonne": "Sonnenuntergang",
+    "ui_pv_logofarben_feuer": "Feuer",
+    "ui_pv_logofarben_ozean": "Ozean",
+    "ui_pv_logofarben_eis": "Eis",
+    "ui_pv_logofarben_wald": "Wald",
+    "ui_pv_logofarben_beere": "Beere",
+    "ui_pv_logofarben_neon": "Neon",
+    "ui_pv_logofarben_regenbogen": "Regenbogen",
+    "ui_pv_logofarbe1": "Farbe 1",
+    "ui_pv_logofarbe2": "Farbe 2",
+    "ui_pv_logodrei": "Dritte Farbe",
+    "ui_pv_logofarbe3": "Farbe 3",
+    "ui_pv_logowinkel": "Winkel",
+    "ui_pv_logodrehen": "Verlauf dreht sich",
+    "ui_pv_logokontrast": "Farb-Kontrast der Dreiecke",
+    "ui_pv_balkenfarbe": "Farbe der Balken",
+    "ui_pv_balkenfarbe_passend": "Passend zu den Farben",
+    "ui_pv_balkenfarbe_logo": "Verlauf vom Logo",
+    "ui_pv_g_fade": "Ausblend-Effekte",
+    "ui_pv_fadeart": "Effekt",
+    "ui_pv_fadeart_einzeln": "Sanft, jedes Dreieck einzeln",
+    "ui_pv_fadeart_verlauf": "Verlauf",
+    "ui_pv_fadeart_pixel": "Pixel",
+    "ui_pv_fadeart_pixelweich": "Pixel, weich",
+    "ui_pv_fadeart_raster": "Retro-Raster (8-Bit)",
+    "ui_pv_fadeart_punkte": "Punkte",
+    "ui_pv_fadeart_rauten": "Rauten",
+    "ui_pv_fadeart_dreiecke": "Dreiecke",
+    "ui_pv_fadeart_linien": "Linien",
+    "ui_pv_faderichtung": "Wo ausblenden",
+    "ui_pv_faderichtung_oben": "Oben",
+    "ui_pv_faderichtung_unten": "Unten",
+    "ui_pv_faderichtung_links": "Links",
+    "ui_pv_faderichtung_rechts": "Rechts",
+    "ui_pv_faderichtung_beide": "Oben und unten",
+    "ui_pv_faderichtung_seiten": "Links und rechts",
+    "ui_pv_faderichtung_rand": "Zum Rand hin",
+    "ui_pv_faderichtung_mitte": "Zur Mitte hin",
+    "ui_pv_fadelaenge": "Länge",
+    "ui_pv_fadezelle": "Pixel- und Muster-Größe",
+    "ui_pv_fademusik": "Kante folgt der Musik",
+    "ui_pv_fadeflimmern": "Pixel wechseln im Takt",
+    "ui_pv_fadelogo": "Dreiecke im Logo",
+    "ui_pv_fadefuellung": "Logo-Farbe blendet mit aus",
+    "ui_pv_fadehinten": "Dreiecke im Hintergrund",
+    "ui_pv_fadebalken": "Musik-Balken nach außen",
+    "ui_pv_pixeldreiecke": "Dreiecke verpixeln",
+    "ui_pv_dreieckmuster": "Muster",
+    "ui_pv_dreieckmuster_schweben": "Schweben",
+    "ui_pv_dreieckmuster_mosaik": "Mosaik, füllt alles",
+    "ui_pv_dreieckart_verlauf": "Verlauf",
+    "ui_pv_dreieckart_facetten": "3D-Facetten",
+    "ui_pv_dreieckart_glas": "Glas",
+    "ui_pv_dreieckart_leuchten": "Leuchten",
+    "ui_pv_dreieckart_doppelt": "Doppelter Umriss",
+    "ui_pv_dreieckart_streifen": "Streifen",
+    "ui_pv_dreieckart_bunt": "Alle Stile gemischt",
+    "ui_pv_dreieckfarbe": "Farbe der Dreiecke",
+    "ui_pv_dreieckfarbe_farbe": "Folgt der Farbe",
+    "ui_pv_dreieckfarbe_bunt": "Bunt gemischt",
+    "ui_pv_dreieckfarbe_hell": "Weiß und schwarz, durchscheinend",
+    "ui_pv_dreieckfarbe_eigen": "Eigene Farbe",
+    "ui_pv_dreieckfarbe2": "Eigene Dreieck-Farbe",
+    "ui_pv_dreieckdeckung": "Deckkraft",
+    "ui_pv_dreieckstreu": "Größen-Unterschied",
+    "ui_pv_dreieckecken": "Runde Ecken",
+    "ui_pv_dreieckspitze": "Spitze zeigt",
+    "ui_pv_dreieckspitze_oben": "Nach oben",
+    "ui_pv_dreieckspitze_unten": "Nach unten",
+    "ui_pv_dreieckspitze_gemischt": "Gemischt",
+    "ui_pv_dreieckspitze_flug": "In Flugrichtung",
+    "ui_pv_dreieckrichtung": "Bewegung",
+    "ui_pv_dreieckrichtung_hoch": "Nach oben",
+    "ui_pv_dreieckrichtung_runter": "Nach unten",
+    "ui_pv_dreieckrichtung_links": "Nach links",
+    "ui_pv_dreieckrichtung_rechts": "Nach rechts",
+    "ui_pv_dreieckrichtung_aussen": "Von der Mitte nach außen",
+    "ui_pv_dreieckdreh": "Drehen sich",
+    "ui_pv_dreiecktakt": "Hüpfen im Takt",
+    "ui_pv_hintenmuster": "Muster",
+    "ui_pv_hintenmuster_schweben": "Schweben",
+    "ui_pv_hintenmuster_mosaik": "Mosaik, füllt alles",
+    "ui_pv_hintenart": "Stil",
+    "ui_pv_hintenart_solid": "Gefüllt",
+    "ui_pv_hintenart_umriss": "Umriss",
+    "ui_pv_hintenart_gemischt": "Gefüllt und Umriss",
+    "ui_pv_hintenart_verlauf": "Verlauf",
+    "ui_pv_hintenart_facetten": "3D-Facetten",
+    "ui_pv_hintenart_glas": "Glas",
+    "ui_pv_hintenart_leuchten": "Leuchten",
+    "ui_pv_hintenart_doppelt": "Doppelter Umriss",
+    "ui_pv_hintenart_streifen": "Streifen",
+    "ui_pv_hintenart_bunt": "Alle Stile gemischt",
+    "ui_pv_hintenlinie": "Linien-Dicke",
+    "ui_pv_hintenfarbe": "Farbe der Dreiecke",
+    "ui_pv_hintenfarbe_farbe": "Folgt der Farbe",
+    "ui_pv_hintenfarbe_bunt": "Bunt gemischt",
+    "ui_pv_hintenfarbe_hell": "Weiß und schwarz, durchscheinend",
+    "ui_pv_hintenfarbe_eigen": "Eigene Farbe",
+    "ui_pv_hintenfarbe3": "Eigene Dreieck-Farbe",
+    "ui_pv_hintendeckung": "Deckkraft",
+    "ui_pv_hintengroesse": "Größe",
+    "ui_pv_hintenstreu": "Größen-Unterschied",
+    "ui_pv_hintenecken": "Runde Ecken",
+    "ui_pv_hintenspitze": "Spitze zeigt",
+    "ui_pv_hintenspitze_oben": "Nach oben",
+    "ui_pv_hintenspitze_unten": "Nach unten",
+    "ui_pv_hintenspitze_gemischt": "Gemischt",
+    "ui_pv_hintenspitze_flug": "In Flugrichtung",
+    "ui_pv_hintenrichtung": "Bewegung",
+    "ui_pv_hintenrichtung_hoch": "Nach oben",
+    "ui_pv_hintenrichtung_runter": "Nach unten",
+    "ui_pv_hintenrichtung_links": "Nach links",
+    "ui_pv_hintenrichtung_rechts": "Nach rechts",
+    "ui_pv_hintenrichtung_aussen": "Von der Mitte nach außen",
+    "ui_pv_hintentempo": "Tempo",
+    "ui_pv_hintendreh": "Drehen sich",
+    "ui_pv_hintentakt": "Hüpfen im Takt",
+    "ui_pv_g_hinten": "Hintergrund-Dreiecke",
+    "ui_pv_hintenfuellung": "Hintergrund ausfüllen",
+    "ui_pv_hintenfuellung_aus": "Aus",
+    "ui_pv_hintenfuellung_logo": "Mit der Logo-Farbe",
+    "ui_pv_hintenfuellung_eigen": "Mit eigener Farbe",
+    "ui_pv_hintenfuellart": "Füllung",
+    "ui_pv_hintenfuellart_flach": "Einfarbig",
+    "ui_pv_hintenfuellart_linear": "Verlauf, gerade",
+    "ui_pv_hintenfuellart_radial": "Verlauf, von der Mitte",
+    "ui_pv_hintenfuellart_kegel": "Verlauf, im Kreis",
+    "ui_pv_hintenfarben": "Farben vom Verlauf",
+    "ui_pv_hintenfarben_passend": "Passend zu den Farben",
+    "ui_pv_hintenfarben_eigen": "Eigene Farben",
+    "ui_pv_hintenfarben_sonne": "Sonnenuntergang",
+    "ui_pv_hintenfarben_feuer": "Feuer",
+    "ui_pv_hintenfarben_ozean": "Ozean",
+    "ui_pv_hintenfarben_eis": "Eis",
+    "ui_pv_hintenfarben_wald": "Wald",
+    "ui_pv_hintenfarben_beere": "Beere",
+    "ui_pv_hintenfarben_neon": "Neon",
+    "ui_pv_hintenfarben_regenbogen": "Regenbogen",
+    "ui_pv_hintenfarbe1": "Farbe 1",
+    "ui_pv_hintenfarbe2": "Farbe 2",
+    "ui_pv_hintenwinkel": "Winkel",
+    "ui_pv_hintendrehen": "Verlauf dreht sich",
+    "ui_pv_hintendunkel": "Füllung abdunkeln",
+    "ui_pv_hintenstaerke": "Füllung über dem Bild (100 = deckt ganz)",
+    "ui_pv_hintenwie": "Dreieck-Regler",
+    "ui_pv_hintenwie_gleich": "Wie im Logo",
+    "ui_pv_hintenwie_eigen": "Eigene für den Hintergrund",
+    "ui_pv_hintendichte": "Anzahl",
+    "ui_pv_fadehintenfuellung": "Hintergrund-Füllung blendet mit aus"
    },
    "en-us": {
     "ui_pv_g_farben": "Colors and background",
@@ -215,17 +375,17 @@
     "ui_pv_groesse": "Logo size",
     "ui_pv_puls": "Beat pulse",
     "ui_pv_welle": "Ripple on every beat",
-    "ui_pv_g_dreiecke": "Triangles",
+    "ui_pv_g_dreiecke": "Triangles in the logo",
     "ui_pv_dreiecke": "Amount",
     "ui_pv_dreieckart": "Style",
-    "ui_pv_dreieckart_solid": "Solid",
+    "ui_pv_dreieckart_solid": "Filled",
     "ui_pv_dreieckart_umriss": "Outline",
-    "ui_pv_dreieckart_gemischt": "Mixed",
+    "ui_pv_dreieckart_gemischt": "Filled and outline",
     "ui_pv_dreiecklinie": "Line width",
-    "ui_pv_dreieckende": "Fade out at the top",
+    "ui_pv_dreieckende": "Fade triangles at the top",
     "ui_pv_dreieckgroesse": "Size",
     "ui_pv_tempo": "Speed",
-    "ui_pv_hintendreiecke": "In the background too",
+    "ui_pv_hintendreiecke": "Triangles in the background",
     "ui_pv_g_balken": "Music bars",
     "ui_pv_balkenart": "Bars",
     "ui_pv_balkenart_dicht": "Dense (5 rounds)",
@@ -313,7 +473,167 @@
     "ui_pv_schrift_datei": "Your own file …",
     "ui_pv_schriftdatei": "Font file (TTF, OTF, WOFF)",
     "ui_pv_schriftgeraet": "Name of the installed font",
-    "ui_pv_titelschrift": "Also for the song title"
+    "ui_pv_titelschrift": "Also for the song title",
+    "ui_pv_g_logofarbe": "Logo color",
+    "ui_pv_logoart": "Fill",
+    "ui_pv_logoart_passend": "Match the colors",
+    "ui_pv_logoart_flach": "Flat (own color)",
+    "ui_pv_logoart_linear": "Gradient, linear",
+    "ui_pv_logoart_radial": "Gradient, radial",
+    "ui_pv_logoart_kegel": "Gradient, conic",
+    "ui_pv_logofarben": "Gradient colors",
+    "ui_pv_logofarben_passend": "Match the colors",
+    "ui_pv_logofarben_eigen": "Own colors",
+    "ui_pv_logofarben_sonne": "Sunset",
+    "ui_pv_logofarben_feuer": "Fire",
+    "ui_pv_logofarben_ozean": "Ocean",
+    "ui_pv_logofarben_eis": "Ice",
+    "ui_pv_logofarben_wald": "Forest",
+    "ui_pv_logofarben_beere": "Berry",
+    "ui_pv_logofarben_neon": "Neon",
+    "ui_pv_logofarben_regenbogen": "Rainbow",
+    "ui_pv_logofarbe1": "Color 1",
+    "ui_pv_logofarbe2": "Color 2",
+    "ui_pv_logodrei": "Third color",
+    "ui_pv_logofarbe3": "Color 3",
+    "ui_pv_logowinkel": "Angle",
+    "ui_pv_logodrehen": "Gradient rotates",
+    "ui_pv_logokontrast": "Triangle color contrast",
+    "ui_pv_balkenfarbe": "Bar color",
+    "ui_pv_balkenfarbe_passend": "Match the colors",
+    "ui_pv_balkenfarbe_logo": "Logo gradient",
+    "ui_pv_g_fade": "Fade effects",
+    "ui_pv_fadeart": "Effect",
+    "ui_pv_fadeart_einzeln": "Soft, each triangle on its own",
+    "ui_pv_fadeart_verlauf": "Gradient",
+    "ui_pv_fadeart_pixel": "Pixels",
+    "ui_pv_fadeart_pixelweich": "Pixels, soft",
+    "ui_pv_fadeart_raster": "Retro dither (8-bit)",
+    "ui_pv_fadeart_punkte": "Dots",
+    "ui_pv_fadeart_rauten": "Diamonds",
+    "ui_pv_fadeart_dreiecke": "Triangles",
+    "ui_pv_fadeart_linien": "Lines",
+    "ui_pv_faderichtung": "Where to fade",
+    "ui_pv_faderichtung_oben": "Top",
+    "ui_pv_faderichtung_unten": "Bottom",
+    "ui_pv_faderichtung_links": "Left",
+    "ui_pv_faderichtung_rechts": "Right",
+    "ui_pv_faderichtung_beide": "Top and bottom",
+    "ui_pv_faderichtung_seiten": "Left and right",
+    "ui_pv_faderichtung_rand": "Towards the edge",
+    "ui_pv_faderichtung_mitte": "Towards the center",
+    "ui_pv_fadelaenge": "Length",
+    "ui_pv_fadezelle": "Pixel and pattern size",
+    "ui_pv_fademusik": "Edge follows the music",
+    "ui_pv_fadeflimmern": "Pixels change on the beat",
+    "ui_pv_fadelogo": "Triangles in the logo",
+    "ui_pv_fadefuellung": "Logo color fades too",
+    "ui_pv_fadehinten": "Triangles in the background",
+    "ui_pv_fadebalken": "Music bars, outwards",
+    "ui_pv_pixeldreiecke": "Pixelate the triangles",
+    "ui_pv_dreieckmuster": "Pattern",
+    "ui_pv_dreieckmuster_schweben": "Floating",
+    "ui_pv_dreieckmuster_mosaik": "Mosaic, fills everything",
+    "ui_pv_dreieckart_verlauf": "Gradient",
+    "ui_pv_dreieckart_facetten": "3D facets",
+    "ui_pv_dreieckart_glas": "Glass",
+    "ui_pv_dreieckart_leuchten": "Glow",
+    "ui_pv_dreieckart_doppelt": "Double outline",
+    "ui_pv_dreieckart_streifen": "Stripes",
+    "ui_pv_dreieckart_bunt": "All styles mixed",
+    "ui_pv_dreieckfarbe": "Triangle color",
+    "ui_pv_dreieckfarbe_farbe": "Follows the color",
+    "ui_pv_dreieckfarbe_bunt": "Mixed colors",
+    "ui_pv_dreieckfarbe_hell": "White and black, see-through",
+    "ui_pv_dreieckfarbe_eigen": "Own color",
+    "ui_pv_dreieckfarbe2": "Own triangle color",
+    "ui_pv_dreieckdeckung": "Opacity",
+    "ui_pv_dreieckstreu": "Size variation",
+    "ui_pv_dreieckecken": "Round corners",
+    "ui_pv_dreieckspitze": "Tip points",
+    "ui_pv_dreieckspitze_oben": "Up",
+    "ui_pv_dreieckspitze_unten": "Down",
+    "ui_pv_dreieckspitze_gemischt": "Mixed",
+    "ui_pv_dreieckspitze_flug": "Direction of flight",
+    "ui_pv_dreieckrichtung": "Movement",
+    "ui_pv_dreieckrichtung_hoch": "Up",
+    "ui_pv_dreieckrichtung_runter": "Down",
+    "ui_pv_dreieckrichtung_links": "Left",
+    "ui_pv_dreieckrichtung_rechts": "Right",
+    "ui_pv_dreieckrichtung_aussen": "From the center outwards",
+    "ui_pv_dreieckdreh": "Rotation",
+    "ui_pv_dreiecktakt": "Bounce on the beat",
+    "ui_pv_hintenmuster": "Pattern",
+    "ui_pv_hintenmuster_schweben": "Floating",
+    "ui_pv_hintenmuster_mosaik": "Mosaic, fills everything",
+    "ui_pv_hintenart": "Style",
+    "ui_pv_hintenart_solid": "Filled",
+    "ui_pv_hintenart_umriss": "Outline",
+    "ui_pv_hintenart_gemischt": "Filled and outline",
+    "ui_pv_hintenart_verlauf": "Gradient",
+    "ui_pv_hintenart_facetten": "3D facets",
+    "ui_pv_hintenart_glas": "Glass",
+    "ui_pv_hintenart_leuchten": "Glow",
+    "ui_pv_hintenart_doppelt": "Double outline",
+    "ui_pv_hintenart_streifen": "Stripes",
+    "ui_pv_hintenart_bunt": "All styles mixed",
+    "ui_pv_hintenlinie": "Line width",
+    "ui_pv_hintenfarbe": "Triangle color",
+    "ui_pv_hintenfarbe_farbe": "Follows the color",
+    "ui_pv_hintenfarbe_bunt": "Mixed colors",
+    "ui_pv_hintenfarbe_hell": "White and black, see-through",
+    "ui_pv_hintenfarbe_eigen": "Own color",
+    "ui_pv_hintenfarbe3": "Own triangle color",
+    "ui_pv_hintendeckung": "Opacity",
+    "ui_pv_hintengroesse": "Size",
+    "ui_pv_hintenstreu": "Size variation",
+    "ui_pv_hintenecken": "Round corners",
+    "ui_pv_hintenspitze": "Tip points",
+    "ui_pv_hintenspitze_oben": "Up",
+    "ui_pv_hintenspitze_unten": "Down",
+    "ui_pv_hintenspitze_gemischt": "Mixed",
+    "ui_pv_hintenspitze_flug": "Direction of flight",
+    "ui_pv_hintenrichtung": "Movement",
+    "ui_pv_hintenrichtung_hoch": "Up",
+    "ui_pv_hintenrichtung_runter": "Down",
+    "ui_pv_hintenrichtung_links": "Left",
+    "ui_pv_hintenrichtung_rechts": "Right",
+    "ui_pv_hintenrichtung_aussen": "From the center outwards",
+    "ui_pv_hintentempo": "Speed",
+    "ui_pv_hintendreh": "Rotation",
+    "ui_pv_hintentakt": "Bounce on the beat",
+    "ui_pv_g_hinten": "Background triangles",
+    "ui_pv_hintenfuellung": "Fill the background",
+    "ui_pv_hintenfuellung_aus": "Off",
+    "ui_pv_hintenfuellung_logo": "With the logo color",
+    "ui_pv_hintenfuellung_eigen": "With its own color",
+    "ui_pv_hintenfuellart": "Fill",
+    "ui_pv_hintenfuellart_flach": "Flat",
+    "ui_pv_hintenfuellart_linear": "Gradient, linear",
+    "ui_pv_hintenfuellart_radial": "Gradient, radial",
+    "ui_pv_hintenfuellart_kegel": "Gradient, conic",
+    "ui_pv_hintenfarben": "Gradient colors",
+    "ui_pv_hintenfarben_passend": "Match the colors",
+    "ui_pv_hintenfarben_eigen": "Own colors",
+    "ui_pv_hintenfarben_sonne": "Sunset",
+    "ui_pv_hintenfarben_feuer": "Fire",
+    "ui_pv_hintenfarben_ozean": "Ocean",
+    "ui_pv_hintenfarben_eis": "Ice",
+    "ui_pv_hintenfarben_wald": "Forest",
+    "ui_pv_hintenfarben_beere": "Berry",
+    "ui_pv_hintenfarben_neon": "Neon",
+    "ui_pv_hintenfarben_regenbogen": "Rainbow",
+    "ui_pv_hintenfarbe1": "Color 1",
+    "ui_pv_hintenfarbe2": "Color 2",
+    "ui_pv_hintenwinkel": "Angle",
+    "ui_pv_hintendrehen": "Gradient rotates",
+    "ui_pv_hintendunkel": "Darken the fill",
+    "ui_pv_hintenstaerke": "Fill over the picture (100 = covers it)",
+    "ui_pv_hintenwie": "Triangle settings",
+    "ui_pv_hintenwie_gleich": "Same as the logo",
+    "ui_pv_hintenwie_eigen": "Own for the background",
+    "ui_pv_hintendichte": "Amount",
+    "ui_pv_fadehintenfuellung": "Background fill fades too"
    }
   },
   "properties": {
@@ -890,13 +1210,158 @@
     "type": "bool",
     "value": true
    },
-   "g_schrift": {
-    "text": "ui_pv_g_schrift",
+   "g_logofarbe": {
+    "text": "ui_pv_g_logofarbe",
     "type": "group",
     "order": 38
    },
+   "logoart": {
+    "text": "ui_pv_logoart",
+    "type": "combo",
+    "value": "passend",
+    "options": [
+     {
+      "label": "ui_pv_logoart_passend",
+      "value": "passend"
+     },
+     {
+      "label": "ui_pv_logoart_flach",
+      "value": "flach"
+     },
+     {
+      "label": "ui_pv_logoart_linear",
+      "value": "linear"
+     },
+     {
+      "label": "ui_pv_logoart_radial",
+      "value": "radial"
+     },
+     {
+      "label": "ui_pv_logoart_kegel",
+      "value": "kegel"
+     }
+    ],
+    "order": 39
+   },
+   "logofarben": {
+    "text": "ui_pv_logofarben",
+    "type": "combo",
+    "value": "passend",
+    "options": [
+     {
+      "label": "ui_pv_logofarben_passend",
+      "value": "passend"
+     },
+     {
+      "label": "ui_pv_logofarben_eigen",
+      "value": "eigen"
+     },
+     {
+      "label": "ui_pv_logofarben_sonne",
+      "value": "sonne"
+     },
+     {
+      "label": "ui_pv_logofarben_feuer",
+      "value": "feuer"
+     },
+     {
+      "label": "ui_pv_logofarben_ozean",
+      "value": "ozean"
+     },
+     {
+      "label": "ui_pv_logofarben_eis",
+      "value": "eis"
+     },
+     {
+      "label": "ui_pv_logofarben_wald",
+      "value": "wald"
+     },
+     {
+      "label": "ui_pv_logofarben_beere",
+      "value": "beere"
+     },
+     {
+      "label": "ui_pv_logofarben_neon",
+      "value": "neon"
+     },
+     {
+      "label": "ui_pv_logofarben_regenbogen",
+      "value": "regenbogen"
+     }
+    ],
+    "condition": "(logoart.value == 'linear' || logoart.value == 'radial' || logoart.value == 'kegel')",
+    "order": 40
+   },
+   "logofarbe1": {
+    "text": "ui_pv_logofarbe1",
+    "type": "color",
+    "value": "0.95 0.35 0.6",
+    "condition": "logoart.value == 'flach' || (logoart.value == 'linear' || logoart.value == 'radial' || logoart.value == 'kegel') && logofarben.value == 'eigen'",
+    "order": 41
+   },
+   "logofarbe2": {
+    "text": "ui_pv_logofarbe2",
+    "type": "color",
+    "value": "0.45 0.25 0.9",
+    "condition": "(logoart.value == 'linear' || logoart.value == 'radial' || logoart.value == 'kegel') && logofarben.value == 'eigen'",
+    "order": 42
+   },
+   "logodrei": {
+    "text": "ui_pv_logodrei",
+    "type": "bool",
+    "value": false,
+    "condition": "(logoart.value == 'linear' || logoart.value == 'radial' || logoart.value == 'kegel') && logofarben.value == 'eigen'",
+    "order": 43
+   },
+   "logofarbe3": {
+    "text": "ui_pv_logofarbe3",
+    "type": "color",
+    "value": "0.15 0.6 0.95",
+    "condition": "(logoart.value == 'linear' || logoart.value == 'radial' || logoart.value == 'kegel') && logofarben.value == 'eigen' && logodrei.value == true",
+    "order": 44
+   },
+   "logowinkel": {
+    "text": "ui_pv_logowinkel",
+    "type": "slider",
+    "min": 0,
+    "max": 360,
+    "value": 0,
+    "condition": "logoart.value == 'linear' || logoart.value == 'kegel'",
+    "order": 45
+   },
+   "logodrehen": {
+    "text": "ui_pv_logodrehen",
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "value": 0,
+    "condition": "logoart.value == 'linear' || logoart.value == 'kegel'",
+    "order": 46
+   },
+   "balkenfarbe": {
+    "text": "ui_pv_balkenfarbe",
+    "type": "combo",
+    "value": "passend",
+    "options": [
+     {
+      "label": "ui_pv_balkenfarbe_passend",
+      "value": "passend"
+     },
+     {
+      "label": "ui_pv_balkenfarbe_logo",
+      "value": "logo"
+     }
+    ],
+    "condition": "(logoart.value == 'linear' || logoart.value == 'radial' || logoart.value == 'kegel') && balkenart.value != 'aus'",
+    "order": 47
+   },
+   "g_schrift": {
+    "text": "ui_pv_g_schrift",
+    "type": "group",
+    "order": 48
+   },
    "schrift": {
-    "order": 39,
+    "order": 49,
     "text": "ui_pv_schrift",
     "type": "combo",
     "value": "modern",
@@ -973,17 +1438,17 @@
     "fileType": "font",
     "value": "",
     "condition": "schrift.value == 'datei'",
-    "order": 40
+    "order": 50
    },
    "schriftgeraet": {
     "text": "ui_pv_schriftgeraet",
     "type": "textinput",
     "value": "",
     "condition": "schrift.value == 'geraet'",
-    "order": 41
+    "order": 51
    },
    "schriftdicke": {
-    "order": 42,
+    "order": 52,
     "text": "ui_pv_schriftdicke",
     "type": "slider",
     "min": 300,
@@ -992,7 +1457,7 @@
     "value": 800
    },
    "nameabstand": {
-    "order": 43,
+    "order": 53,
     "text": "ui_pv_nameabstand",
     "type": "slider",
     "min": -10,
@@ -1005,23 +1470,39 @@
     "type": "bool",
     "value": true,
     "condition": "titel.value == true",
-    "order": 44
+    "order": 54
    },
    "g_dreiecke": {
-    "order": 45,
+    "order": 55,
     "text": "ui_pv_g_dreiecke",
     "type": "group"
    },
    "dreiecke": {
-    "order": 46,
+    "order": 56,
     "text": "ui_pv_dreiecke",
     "type": "slider",
     "min": 0,
     "max": 100,
     "value": 50
    },
+   "dreieckmuster": {
+    "text": "ui_pv_dreieckmuster",
+    "type": "combo",
+    "value": "schweben",
+    "options": [
+     {
+      "label": "ui_pv_dreieckmuster_schweben",
+      "value": "schweben"
+     },
+     {
+      "label": "ui_pv_dreieckmuster_mosaik",
+      "value": "mosaik"
+     }
+    ],
+    "condition": "dreiecke.value > 0",
+    "order": 57
+   },
    "dreieckart": {
-    "order": 47,
     "text": "ui_pv_dreieckart",
     "type": "combo",
     "value": "solid",
@@ -1037,59 +1518,792 @@
      {
       "label": "ui_pv_dreieckart_gemischt",
       "value": "gemischt"
+     },
+     {
+      "label": "ui_pv_dreieckart_verlauf",
+      "value": "verlauf"
+     },
+     {
+      "label": "ui_pv_dreieckart_facetten",
+      "value": "facetten"
+     },
+     {
+      "label": "ui_pv_dreieckart_glas",
+      "value": "glas"
+     },
+     {
+      "label": "ui_pv_dreieckart_leuchten",
+      "value": "leuchten"
+     },
+     {
+      "label": "ui_pv_dreieckart_doppelt",
+      "value": "doppelt"
+     },
+     {
+      "label": "ui_pv_dreieckart_streifen",
+      "value": "streifen"
+     },
+     {
+      "label": "ui_pv_dreieckart_bunt",
+      "value": "bunt"
      }
     ],
-    "condition": "dreiecke.value > 0"
+    "condition": "dreiecke.value > 0",
+    "order": 58
    },
    "dreiecklinie": {
-    "order": 48,
     "text": "ui_pv_dreiecklinie",
     "type": "slider",
     "min": 30,
     "max": 300,
     "value": 100,
-    "condition": "dreiecke.value > 0 && dreieckart.value != 'solid'"
+    "condition": "dreiecke.value > 0 && dreieckart.value != 'solid' && dreieckart.value != 'verlauf' && dreieckart.value != 'facetten' && dreieckart.value != 'streifen'",
+    "order": 59
    },
-   "dreieckende": {
-    "order": 49,
-    "text": "ui_pv_dreieckende",
+   "dreieckfarbe": {
+    "text": "ui_pv_dreieckfarbe",
+    "type": "combo",
+    "value": "farbe",
+    "options": [
+     {
+      "label": "ui_pv_dreieckfarbe_farbe",
+      "value": "farbe"
+     },
+     {
+      "label": "ui_pv_dreieckfarbe_bunt",
+      "value": "bunt"
+     },
+     {
+      "label": "ui_pv_dreieckfarbe_hell",
+      "value": "hell"
+     },
+     {
+      "label": "ui_pv_dreieckfarbe_eigen",
+      "value": "eigen"
+     }
+    ],
+    "condition": "dreiecke.value > 0",
+    "order": 60
+   },
+   "dreieckfarbe2": {
+    "text": "ui_pv_dreieckfarbe2",
+    "type": "color",
+    "value": "1 0.8 0.3",
+    "condition": "dreiecke.value > 0 && dreieckfarbe.value == 'eigen'",
+    "order": 61
+   },
+   "dreieckdeckung": {
+    "text": "ui_pv_dreieckdeckung",
     "type": "slider",
-    "min": 0,
+    "min": 5,
     "max": 100,
-    "value": 45,
-    "condition": "dreiecke.value > 0"
+    "value": 100,
+    "condition": "dreiecke.value > 0",
+    "order": 62
    },
    "dreieckgroesse": {
-    "order": 50,
     "text": "ui_pv_dreieckgroesse",
     "type": "slider",
     "min": 30,
     "max": 250,
     "value": 100,
-    "condition": "dreiecke.value > 0"
+    "condition": "dreiecke.value > 0",
+    "order": 63
+   },
+   "dreieckstreu": {
+    "text": "ui_pv_dreieckstreu",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 50,
+    "condition": "dreiecke.value > 0 && dreieckmuster.value == 'schweben'",
+    "order": 64
+   },
+   "dreieckecken": {
+    "text": "ui_pv_dreieckecken",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 0,
+    "condition": "dreiecke.value > 0 && dreieckart.value != 'facetten' && dreieckart.value != 'streifen'",
+    "order": 65
+   },
+   "dreieckspitze": {
+    "text": "ui_pv_dreieckspitze",
+    "type": "combo",
+    "value": "oben",
+    "options": [
+     {
+      "label": "ui_pv_dreieckspitze_oben",
+      "value": "oben"
+     },
+     {
+      "label": "ui_pv_dreieckspitze_unten",
+      "value": "unten"
+     },
+     {
+      "label": "ui_pv_dreieckspitze_gemischt",
+      "value": "gemischt"
+     },
+     {
+      "label": "ui_pv_dreieckspitze_flug",
+      "value": "flug"
+     }
+    ],
+    "condition": "dreiecke.value > 0 && dreieckmuster.value == 'schweben'",
+    "order": 66
+   },
+   "dreieckrichtung": {
+    "text": "ui_pv_dreieckrichtung",
+    "type": "combo",
+    "value": "hoch",
+    "options": [
+     {
+      "label": "ui_pv_dreieckrichtung_hoch",
+      "value": "hoch"
+     },
+     {
+      "label": "ui_pv_dreieckrichtung_runter",
+      "value": "runter"
+     },
+     {
+      "label": "ui_pv_dreieckrichtung_links",
+      "value": "links"
+     },
+     {
+      "label": "ui_pv_dreieckrichtung_rechts",
+      "value": "rechts"
+     },
+     {
+      "label": "ui_pv_dreieckrichtung_aussen",
+      "value": "aussen"
+     }
+    ],
+    "condition": "dreiecke.value > 0 && dreieckmuster.value == 'schweben'",
+    "order": 67
    },
    "tempo": {
-    "order": 51,
     "text": "ui_pv_tempo",
     "type": "slider",
     "min": 0,
     "max": 300,
     "value": 100,
-    "condition": "dreiecke.value > 0"
+    "condition": "dreiecke.value > 0",
+    "order": 68
+   },
+   "dreieckdreh": {
+    "text": "ui_pv_dreieckdreh",
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "value": 0,
+    "condition": "dreiecke.value > 0",
+    "order": 69
+   },
+   "dreiecktakt": {
+    "text": "ui_pv_dreiecktakt",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 0,
+    "condition": "dreiecke.value > 0",
+    "order": 70
+   },
+   "logokontrast": {
+    "text": "ui_pv_logokontrast",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 50,
+    "condition": "dreiecke.value > 0 && (logoart.value != 'passend' || dreieckfarbe.value == 'hell' || dreieckfarbe.value == 'eigen') || hintendreiecke.value == true && hintenfuellung.value != 'aus' || hintendreiecke.value == true && hintenwie.value == 'eigen' && (hintenfarbe.value == 'hell' || hintenfarbe.value == 'eigen')",
+    "order": 71
+   },
+   "g_hinten": {
+    "text": "ui_pv_g_hinten",
+    "type": "group",
+    "order": 72
    },
    "hintendreiecke": {
-    "order": 52,
+    "order": 73,
     "text": "ui_pv_hintendreiecke",
     "type": "bool",
     "value": true
    },
+   "hintenfuellung": {
+    "text": "ui_pv_hintenfuellung",
+    "type": "combo",
+    "value": "aus",
+    "options": [
+     {
+      "label": "ui_pv_hintenfuellung_aus",
+      "value": "aus"
+     },
+     {
+      "label": "ui_pv_hintenfuellung_logo",
+      "value": "logo"
+     },
+     {
+      "label": "ui_pv_hintenfuellung_eigen",
+      "value": "eigen"
+     }
+    ],
+    "order": 74
+   },
+   "hintenfuellart": {
+    "text": "ui_pv_hintenfuellart",
+    "type": "combo",
+    "value": "linear",
+    "options": [
+     {
+      "label": "ui_pv_hintenfuellart_flach",
+      "value": "flach"
+     },
+     {
+      "label": "ui_pv_hintenfuellart_linear",
+      "value": "linear"
+     },
+     {
+      "label": "ui_pv_hintenfuellart_radial",
+      "value": "radial"
+     },
+     {
+      "label": "ui_pv_hintenfuellart_kegel",
+      "value": "kegel"
+     }
+    ],
+    "condition": "hintenfuellung.value == 'eigen'",
+    "order": 75
+   },
+   "hintenfarben": {
+    "text": "ui_pv_hintenfarben",
+    "type": "combo",
+    "value": "ozean",
+    "options": [
+     {
+      "label": "ui_pv_hintenfarben_passend",
+      "value": "passend"
+     },
+     {
+      "label": "ui_pv_hintenfarben_eigen",
+      "value": "eigen"
+     },
+     {
+      "label": "ui_pv_hintenfarben_sonne",
+      "value": "sonne"
+     },
+     {
+      "label": "ui_pv_hintenfarben_feuer",
+      "value": "feuer"
+     },
+     {
+      "label": "ui_pv_hintenfarben_ozean",
+      "value": "ozean"
+     },
+     {
+      "label": "ui_pv_hintenfarben_eis",
+      "value": "eis"
+     },
+     {
+      "label": "ui_pv_hintenfarben_wald",
+      "value": "wald"
+     },
+     {
+      "label": "ui_pv_hintenfarben_beere",
+      "value": "beere"
+     },
+     {
+      "label": "ui_pv_hintenfarben_neon",
+      "value": "neon"
+     },
+     {
+      "label": "ui_pv_hintenfarben_regenbogen",
+      "value": "regenbogen"
+     }
+    ],
+    "condition": "hintenfuellung.value == 'eigen' && hintenfuellart.value != 'flach'",
+    "order": 76
+   },
+   "hintenfarbe1": {
+    "text": "ui_pv_hintenfarbe1",
+    "type": "color",
+    "value": "0.15 0.3 0.8",
+    "condition": "hintenfuellung.value == 'eigen' && (hintenfuellart.value == 'flach' || hintenfarben.value == 'eigen')",
+    "order": 77
+   },
+   "hintenfarbe2": {
+    "text": "ui_pv_hintenfarbe2",
+    "type": "color",
+    "value": "0.6 0.2 0.7",
+    "condition": "hintenfuellung.value == 'eigen' && hintenfuellart.value != 'flach' && hintenfarben.value == 'eigen'",
+    "order": 78
+   },
+   "hintenwinkel": {
+    "text": "ui_pv_hintenwinkel",
+    "type": "slider",
+    "min": 0,
+    "max": 360,
+    "value": 0,
+    "condition": "hintenfuellung.value == 'eigen' && hintenfuellart.value != 'flach' && hintenfuellart.value != 'radial'",
+    "order": 79
+   },
+   "hintendrehen": {
+    "text": "ui_pv_hintendrehen",
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "value": 0,
+    "condition": "hintenfuellung.value == 'eigen' && hintenfuellart.value != 'flach' && hintenfuellart.value != 'radial'",
+    "order": 80
+   },
+   "hintendunkel": {
+    "text": "ui_pv_hintendunkel",
+    "type": "slider",
+    "min": 0,
+    "max": 90,
+    "value": 35,
+    "condition": "hintenfuellung.value != 'aus'",
+    "order": 81
+   },
+   "hintenstaerke": {
+    "text": "ui_pv_hintenstaerke",
+    "type": "slider",
+    "min": 10,
+    "max": 100,
+    "value": 100,
+    "condition": "hintenfuellung.value != 'aus'",
+    "order": 82
+   },
+   "hintenwie": {
+    "text": "ui_pv_hintenwie",
+    "type": "combo",
+    "value": "gleich",
+    "options": [
+     {
+      "label": "ui_pv_hintenwie_gleich",
+      "value": "gleich"
+     },
+     {
+      "label": "ui_pv_hintenwie_eigen",
+      "value": "eigen"
+     }
+    ],
+    "condition": "hintendreiecke.value == true",
+    "order": 83
+   },
+   "hintendichte": {
+    "text": "ui_pv_hintendichte",
+    "type": "slider",
+    "min": 10,
+    "max": 500,
+    "value": 100,
+    "condition": "hintendreiecke.value == true && (hintenwie.value == 'gleich' && dreieckmuster.value == 'schweben' || hintenwie.value == 'eigen' && hintenmuster.value == 'schweben')",
+    "order": 84
+   },
+   "hintenmuster": {
+    "text": "ui_pv_hintenmuster",
+    "type": "combo",
+    "value": "schweben",
+    "options": [
+     {
+      "label": "ui_pv_hintenmuster_schweben",
+      "value": "schweben"
+     },
+     {
+      "label": "ui_pv_hintenmuster_mosaik",
+      "value": "mosaik"
+     }
+    ],
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen'",
+    "order": 85
+   },
+   "hintenart": {
+    "text": "ui_pv_hintenart",
+    "type": "combo",
+    "value": "solid",
+    "options": [
+     {
+      "label": "ui_pv_hintenart_solid",
+      "value": "solid"
+     },
+     {
+      "label": "ui_pv_hintenart_umriss",
+      "value": "umriss"
+     },
+     {
+      "label": "ui_pv_hintenart_gemischt",
+      "value": "gemischt"
+     },
+     {
+      "label": "ui_pv_hintenart_verlauf",
+      "value": "verlauf"
+     },
+     {
+      "label": "ui_pv_hintenart_facetten",
+      "value": "facetten"
+     },
+     {
+      "label": "ui_pv_hintenart_glas",
+      "value": "glas"
+     },
+     {
+      "label": "ui_pv_hintenart_leuchten",
+      "value": "leuchten"
+     },
+     {
+      "label": "ui_pv_hintenart_doppelt",
+      "value": "doppelt"
+     },
+     {
+      "label": "ui_pv_hintenart_streifen",
+      "value": "streifen"
+     },
+     {
+      "label": "ui_pv_hintenart_bunt",
+      "value": "bunt"
+     }
+    ],
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen'",
+    "order": 86
+   },
+   "hintenlinie": {
+    "text": "ui_pv_hintenlinie",
+    "type": "slider",
+    "min": 30,
+    "max": 300,
+    "value": 100,
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen' && hintenart.value != 'solid' && hintenart.value != 'verlauf' && hintenart.value != 'facetten' && hintenart.value != 'streifen'",
+    "order": 87
+   },
+   "hintenfarbe": {
+    "text": "ui_pv_hintenfarbe",
+    "type": "combo",
+    "value": "farbe",
+    "options": [
+     {
+      "label": "ui_pv_hintenfarbe_farbe",
+      "value": "farbe"
+     },
+     {
+      "label": "ui_pv_hintenfarbe_bunt",
+      "value": "bunt"
+     },
+     {
+      "label": "ui_pv_hintenfarbe_hell",
+      "value": "hell"
+     },
+     {
+      "label": "ui_pv_hintenfarbe_eigen",
+      "value": "eigen"
+     }
+    ],
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen'",
+    "order": 88
+   },
+   "hintenfarbe3": {
+    "text": "ui_pv_hintenfarbe3",
+    "type": "color",
+    "value": "1 0.8 0.3",
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen' && hintenfarbe.value == 'eigen'",
+    "order": 89
+   },
+   "hintendeckung": {
+    "text": "ui_pv_hintendeckung",
+    "type": "slider",
+    "min": 5,
+    "max": 100,
+    "value": 100,
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen'",
+    "order": 90
+   },
+   "hintengroesse": {
+    "text": "ui_pv_hintengroesse",
+    "type": "slider",
+    "min": 30,
+    "max": 250,
+    "value": 100,
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen'",
+    "order": 91
+   },
+   "hintenstreu": {
+    "text": "ui_pv_hintenstreu",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 50,
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen' && hintenmuster.value == 'schweben'",
+    "order": 92
+   },
+   "hintenecken": {
+    "text": "ui_pv_hintenecken",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 0,
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen' && hintenart.value != 'facetten' && hintenart.value != 'streifen'",
+    "order": 93
+   },
+   "hintenspitze": {
+    "text": "ui_pv_hintenspitze",
+    "type": "combo",
+    "value": "oben",
+    "options": [
+     {
+      "label": "ui_pv_hintenspitze_oben",
+      "value": "oben"
+     },
+     {
+      "label": "ui_pv_hintenspitze_unten",
+      "value": "unten"
+     },
+     {
+      "label": "ui_pv_hintenspitze_gemischt",
+      "value": "gemischt"
+     },
+     {
+      "label": "ui_pv_hintenspitze_flug",
+      "value": "flug"
+     }
+    ],
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen' && hintenmuster.value == 'schweben'",
+    "order": 94
+   },
+   "hintenrichtung": {
+    "text": "ui_pv_hintenrichtung",
+    "type": "combo",
+    "value": "hoch",
+    "options": [
+     {
+      "label": "ui_pv_hintenrichtung_hoch",
+      "value": "hoch"
+     },
+     {
+      "label": "ui_pv_hintenrichtung_runter",
+      "value": "runter"
+     },
+     {
+      "label": "ui_pv_hintenrichtung_links",
+      "value": "links"
+     },
+     {
+      "label": "ui_pv_hintenrichtung_rechts",
+      "value": "rechts"
+     },
+     {
+      "label": "ui_pv_hintenrichtung_aussen",
+      "value": "aussen"
+     }
+    ],
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen' && hintenmuster.value == 'schweben'",
+    "order": 95
+   },
+   "hintentempo": {
+    "text": "ui_pv_hintentempo",
+    "type": "slider",
+    "min": 0,
+    "max": 300,
+    "value": 100,
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen'",
+    "order": 96
+   },
+   "hintendreh": {
+    "text": "ui_pv_hintendreh",
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "value": 0,
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen'",
+    "order": 97
+   },
+   "hintentakt": {
+    "text": "ui_pv_hintentakt",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 0,
+    "condition": "hintendreiecke.value == true && hintenwie.value == 'eigen'",
+    "order": 98
+   },
+   "g_fade": {
+    "text": "ui_pv_g_fade",
+    "type": "group",
+    "order": 99
+   },
+   "fadeart": {
+    "text": "ui_pv_fadeart",
+    "type": "combo",
+    "value": "einzeln",
+    "options": [
+     {
+      "label": "ui_pv_fadeart_einzeln",
+      "value": "einzeln"
+     },
+     {
+      "label": "ui_pv_fadeart_verlauf",
+      "value": "verlauf"
+     },
+     {
+      "label": "ui_pv_fadeart_pixel",
+      "value": "pixel"
+     },
+     {
+      "label": "ui_pv_fadeart_pixelweich",
+      "value": "pixelweich"
+     },
+     {
+      "label": "ui_pv_fadeart_raster",
+      "value": "raster"
+     },
+     {
+      "label": "ui_pv_fadeart_punkte",
+      "value": "punkte"
+     },
+     {
+      "label": "ui_pv_fadeart_rauten",
+      "value": "rauten"
+     },
+     {
+      "label": "ui_pv_fadeart_dreiecke",
+      "value": "dreiecke"
+     },
+     {
+      "label": "ui_pv_fadeart_linien",
+      "value": "linien"
+     }
+    ],
+    "order": 100
+   },
+   "dreieckende": {
+    "order": 101,
+    "text": "ui_pv_dreieckende",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 45,
+    "condition": "dreiecke.value > 0 && (fadeart.value == 'einzeln' || fadelogo.value == false || fadehinten.value == false)"
+   },
+   "faderichtung": {
+    "text": "ui_pv_faderichtung",
+    "type": "combo",
+    "value": "oben",
+    "options": [
+     {
+      "label": "ui_pv_faderichtung_oben",
+      "value": "oben"
+     },
+     {
+      "label": "ui_pv_faderichtung_unten",
+      "value": "unten"
+     },
+     {
+      "label": "ui_pv_faderichtung_links",
+      "value": "links"
+     },
+     {
+      "label": "ui_pv_faderichtung_rechts",
+      "value": "rechts"
+     },
+     {
+      "label": "ui_pv_faderichtung_beide",
+      "value": "beide"
+     },
+     {
+      "label": "ui_pv_faderichtung_seiten",
+      "value": "seiten"
+     },
+     {
+      "label": "ui_pv_faderichtung_rand",
+      "value": "rand"
+     },
+     {
+      "label": "ui_pv_faderichtung_mitte",
+      "value": "mitte"
+     }
+    ],
+    "condition": "fadeart.value != 'einzeln'",
+    "order": 102
+   },
+   "fadelaenge": {
+    "text": "ui_pv_fadelaenge",
+    "type": "slider",
+    "min": 5,
+    "max": 100,
+    "value": 65,
+    "condition": "fadeart.value != 'einzeln'",
+    "order": 103
+   },
+   "fadezelle": {
+    "text": "ui_pv_fadezelle",
+    "type": "slider",
+    "min": 4,
+    "max": 60,
+    "value": 14,
+    "condition": "fadeart.value != 'einzeln' && fadeart.value != 'verlauf' || pixeldreiecke.value == true",
+    "order": 104
+   },
+   "fademusik": {
+    "text": "ui_pv_fademusik",
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "value": 40,
+    "condition": "fadeart.value != 'einzeln' && (fadelogo.value == true || fadebalken.value == true)",
+    "order": 105
+   },
+   "fadeflimmern": {
+    "text": "ui_pv_fadeflimmern",
+    "type": "bool",
+    "value": false,
+    "condition": "fadeart.value == 'pixel' || fadeart.value == 'pixelweich'",
+    "order": 106
+   },
+   "fadelogo": {
+    "text": "ui_pv_fadelogo",
+    "type": "bool",
+    "value": true,
+    "condition": "fadeart.value != 'einzeln'",
+    "order": 107
+   },
+   "fadefuellung": {
+    "text": "ui_pv_fadefuellung",
+    "type": "bool",
+    "value": false,
+    "condition": "fadeart.value != 'einzeln' && fadelogo.value == true",
+    "order": 108
+   },
+   "fadehinten": {
+    "text": "ui_pv_fadehinten",
+    "type": "bool",
+    "value": true,
+    "condition": "fadeart.value != 'einzeln' && (hintendreiecke.value == true || hintenfuellung.value != 'aus')",
+    "order": 109
+   },
+   "fadehintenfuellung": {
+    "text": "ui_pv_fadehintenfuellung",
+    "type": "bool",
+    "value": false,
+    "condition": "fadeart.value != 'einzeln' && fadehinten.value == true && hintenfuellung.value != 'aus'",
+    "order": 110
+   },
+   "fadebalken": {
+    "text": "ui_pv_fadebalken",
+    "type": "bool",
+    "value": false,
+    "condition": "fadeart.value != 'einzeln' && balkenart.value != 'aus' && (m3.value == false || m3balken.value != 'welle')",
+    "order": 111
+   },
+   "pixeldreiecke": {
+    "text": "ui_pv_pixeldreiecke",
+    "type": "bool",
+    "value": false,
+    "order": 112
+   },
    "g_balken": {
-    "order": 53,
+    "order": 113,
     "text": "ui_pv_g_balken",
     "type": "group"
    },
    "balkenart": {
-    "order": 54,
+    "order": 114,
     "text": "ui_pv_balkenart",
     "type": "combo",
     "value": "dicht",
@@ -1109,7 +2323,7 @@
     ]
    },
    "balken": {
-    "order": 55,
+    "order": 115,
     "text": "ui_pv_balken",
     "type": "slider",
     "min": 20,
@@ -1118,12 +2332,12 @@
     "condition": "balkenart.value != 'aus'"
    },
    "g_blitz": {
-    "order": 56,
+    "order": 116,
     "text": "ui_pv_g_blitz",
     "type": "group"
    },
    "blitz": {
-    "order": 57,
+    "order": 117,
     "text": "ui_pv_blitz",
     "type": "slider",
     "min": 0,
@@ -1131,27 +2345,27 @@
     "value": 60
    },
    "seiten": {
-    "order": 58,
+    "order": 118,
     "text": "ui_pv_seiten",
     "type": "bool",
     "value": true,
     "condition": "blitz.value > 0"
    },
    "immer": {
-    "order": 59,
+    "order": 119,
     "text": "ui_pv_immer",
     "type": "bool",
     "value": false,
     "condition": "blitz.value > 0"
    },
    "titel": {
-    "order": 60,
+    "order": 120,
     "text": "ui_pv_titel",
     "type": "bool",
     "value": true
    },
    "maus": {
-    "order": 61,
+    "order": 121,
     "text": "ui_pv_maus",
     "type": "slider",
     "min": 0,

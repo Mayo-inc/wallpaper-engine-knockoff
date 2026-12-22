@@ -18,7 +18,13 @@ rundherum schlagen Balken aus. Bei Kiai blitzt es auf den Beats weiß, höchsten
 „Kiai-Blitz“ auf 0.
 
 - **Hintergrund:** das Bild der laufenden Beatmap (oder das Cover), mit Abdunkeln und Unschärfe. Farben auf Wunsch aus dem Bild.
-- **Dreiecke:** gefüllt, als Umriss oder gemischt. Oben blenden sie weich aus.
+- **Dreiecke:** zehn Stile (gefüllt, Umriss, Verlauf, 3D-Facetten, Glas, Leuchten, Streifen …), schwebend oder als lückenloses Mosaik. Dazu Farbe,
+  Bewegung, Drehung, runde Ecken und Hüpfen im Takt. Sie folgen der Logo-Farbe.
+- **Hintergrund-Dreiecke** (eigener Tab): mit denselben Reglern wie im Logo oder eigenen. Der Hintergrund lässt sich mit der Logo-Farbe oder einer eigenen
+  Farbe ausfüllen, einfarbig oder als Verlauf.
+- **Ausblend-Effekte** (eigener Tab): Verlauf, Pixel, Retro-Raster, Punkte, Rauten, Dreiecke oder Linien, in acht Richtungen. Wirkt auf die Dreiecke,
+  die Logo-Farbe und die Balken, die Kante folgt auf Wunsch der Musik. Dreiecke lassen sich auch verpixeln.
+- **Logo-Farbe** (eigener Tab): passend zu den Farben, einfarbig oder als Verlauf (gerade, von der Mitte, im Kreis), mit fertigen oder eigenen Farben.
 - **Material 3 Expressive** (eigener Tab, erst einschalten): Das Logo verwandelt sich im Takt in Cookies, Blumen, Herzen und mehr. Dazu Paletten
   wie Material You, hell oder dunkel, schwebende Formen, Balken als Pillen, Punkte oder welliger Ring und der Liedtitel als Karte.
 - **Schriften:** neun mitgelieferte (`schrift/`, alle SIL Open Font License), jede auf dem Gerät installierte oder eine eigene Datei.
@@ -46,6 +52,7 @@ Braucht Emscripten, Podman oder Docker. Nur am Wallpaper gearbeitet? Auch dann n
 | `src/main.cpp` | die Mod: startet und wechselt Wallpaper, Symbole, Tastenkürzel. Neue Wallpaper in der Liste `WALLPAPER` eintragen |
 | `assets/puls-visualizer/`, `assets/expressive/` | die Wallpaper (Canvas, JavaScript) und ihre Regler (`project.json`) |
 | `assets/puls-visualizer/material.js` | Formen und Farbtöne für den Expressive-Stil |
+| `assets/puls-visualizer/effekte.js` | Masken zum Ausblenden und Farbverläufe |
 | `assets/puls-visualizer/schrift/` | mitgelieferte Schriften, SIL Open Font License (`OFL.txt`) |
 | `assets/expressive/schrift/` | Google Sans, SIL Open Font License (`OFL.txt`) |
 | `sdk/astrie.hpp` | Astrie-SDK für C++, Kopie aus AstrieOS |

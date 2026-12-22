@@ -6,6 +6,7 @@
  *   - Hintergrund: das Bild der laufenden osu!-Beatmap (oder das Cover), abgedunkelt und auf Wunsch unscharf
  *   - Auf dem Logo: das Astrie-A oder ein eigener Name mit bis zu vier Wörtern
  *   - Auf Wunsch im Stil von Material 3 Expressive (Regler „m3…“, Formen und Farben aus material.js)
+ *   - Ausblenden als Verlauf, Pixel, Raster, Punkte … und Logo und Hintergrund einfarbig oder als Farbverlauf (effekte.js)
  *   - Schriften: mitgelieferte (schrift/), eine auf dem Gerät installierte oder eine eigene Datei
  *   - Kiai: auf jedem Beat ein kurzer weißer Blitz im Logo und an den Seiten, höchstens 3 pro Sekunde
  *
@@ -13,10 +14,11 @@
 (() => {
     'use strict';
     const leinwand = document.getElementById('bild');
-    const g = leinwand.getContext('2d', { alpha: false });
+    const haupt = leinwand.getContext('2d', { alpha: false });
+    let g = haupt;                           // worauf gerade gezeichnet wird, siehe ebene()
     const TAU = Math.PI * 2;
     const klemm = (w, a, b) => Math.max(a, Math.min(b, w));
-    const M = window.Material;
+    const M = window.Material, E = window.Effekte;
 
     // ------------------------------------------------------------------ Einstellungen
 
@@ -29,6 +31,12 @@
         blitz: 60, seiten: true, immer: false, titel: true, maus: 40,
         schriftdatei: '', schriftgeraet: '', titelschrift: true,
         m3: false, m3form: 'wechsel', m3formen: 'gemischt', m3wechsel: 'takt', m3feder: 65, m3dreh: 50, m3schatten: true, m3rand: 'ton', m3palette: 'ausdruck', m3modus: 'dunkel',
+        logoart: 'passend', logofarben: 'passend', logofarbe1: '0.95 0.35 0.6', logofarbe2: '0.45 0.25 0.9', logodrei: false, logofarbe3: '0.15 0.6 0.95', logowinkel: 0, logodrehen: 0, logokontrast: 50, balkenfarbe: 'passend',
+        fadeart: 'einzeln', faderichtung: 'oben', fadelaenge: 65, fadezelle: 14, fademusik: 40, fadeflimmern: false, fadelogo: true, fadefuellung: false, fadehinten: true, fadebalken: false, pixeldreiecke: false,
+        dreieckmuster: 'schweben', dreieckfarbe: 'farbe', dreieckfarbe2: '1 0.8 0.3', dreieckdeckung: 100, dreieckstreu: 50, dreieckecken: 0, dreieckspitze: 'oben', dreieckrichtung: 'hoch', dreieckdreh: 0, dreiecktakt: 0,
+        hintenfuellung: 'aus', hintenfuellart: 'linear', hintenfarben: 'ozean', hintenfarbe1: '0.15 0.3 0.8', hintenfarbe2: '0.6 0.2 0.7', hintenwinkel: 0, hintendrehen: 0, hintendunkel: 35, hintenstaerke: 100,
+        hintendichte: 100, hintenwie: 'gleich', hintenmuster: 'schweben', hintenfarbe: 'farbe', hintenfarbe3: '1 0.8 0.3', hintenart: 'solid', hintenlinie: 100, hintendeckung: 100, hintengroesse: 100, hintenstreu: 50,
+        hintenecken: 0, hintenspitze: 'oben', hintenrichtung: 'hoch', hintentempo: 100, hintendreh: 0, hintentakt: 0, fadehintenfuellung: false,
         m3teile: 'formen', m3balken: 'pillen', m3karte: true, m3dicke: 60
     };
     window.wallpaperPropertyListener = {
@@ -50,7 +58,7 @@
     const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
     const mischen = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
     const weRgb = w => String(w).trim().split(/\s+/).map(x => Math.round(klemm(Number(x) || 0, 0, 1) * 255));
-    const css = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const css = (c, a = c[3] ?? 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
     function farbenSetzen() {
         let basis = [224, 84, 152];
@@ -65,14 +73,14 @@
         F.logo = hell > 0.52 ? mischen(basis, [0, 0, 0], (hell - 0.52) * 1.5) : basis;
         F.logoTief = mischen(F.logo, [16, 6, 30], 0.35);
         F.hell = mischen(basis, [255, 255, 255], 0.45);
-        F.stufen = [mischen(F.logo, F.logoTief, 0.45), F.logo, mischen(F.logo, F.hell, 0.35), mischen(F.logo, F.hell, 0.15)].map(c => css(c));
+        F.stufen = [mischen(F.logo, F.logoTief, 0.45), F.logo, mischen(F.logo, F.hell, 0.35), mischen(F.logo, F.hell, 0.15)];
         F.grund = mischen(F.logo, [10, 7, 16], e.hintergrund === 'verlauf' ? 0.62 : 0.86);
         F.tief = mischen(F.logo, [8, 6, 13], 0.93);
         F.bunt = [F.hell, mischen(F.logo, F.hell, 0.5), F.hell];
         F.zweit = F.logoTief;
         F.karte = mischen(F.logo, [12, 8, 18], 0.75);
         F.aufHell = mischen(F.logo, [12, 8, 18], 0.8);
-        F.hinten = [css(F.logo, 0.1), css(F.hell, 0.06), css(F.logo, 0.16)];
+        F.hinten = [[...F.logo, 0.1], [...F.hell, 0.06], [...F.logo, 0.16]];
         hintergrundBild = null;
     }
     const istDunkel = () => e.m3modus === 'dunkel' || e.m3modus === 'zeit' && (new Date().getHours() < 7 || new Date().getHours() >= 19);
@@ -84,7 +92,7 @@
         F.logo = ton(0, 0.55);
         F.logoTief = ton(0, 0.43);
         F.hell = d ? ton(0, 0.84) : ton(0, 0.46);
-        F.stufen = [ton(0, 0.49), ton(1, 0.56), ton(2, 0.55), ton(0, 0.6), ton(2, 0.48)].map(c => css(c));
+        F.stufen = [ton(0, 0.49), ton(1, 0.56), ton(2, 0.55), ton(0, 0.6), ton(2, 0.48)];
         F.bunt = [F.hell, d ? ton(1, 0.79) : ton(1, 0.54), d ? ton(2, 0.81) : ton(2, 0.53)];
         F.zweit = d ? ton(2, 0.45) : ton(2, 0.8);
         F.grund = d ? ton(0, 0.25, 0.45) : ton(0, 0.93, 0.3);
@@ -92,7 +100,7 @@
         F.text = d ? [255, 255, 255] : ton(0, 0.24, 0.5);
         F.karte = d ? ton(0, 0.29, 0.4) : ton(0, 0.9, 0.35);
         F.aufHell = d ? ton(0, 0.26) : ton(0, 0.98, 0.1);
-        F.hinten = [css(ton(0, d ? 0.5 : 0.8), 0.3), css(ton(1, d ? 0.46 : 0.84), 0.3), css(ton(2, d ? 0.48 : 0.82), 0.34)];
+        F.hinten = [[...ton(0, d ? 0.5 : 0.8), 0.3], [...ton(1, d ? 0.46 : 0.84), 0.3], [...ton(2, d ? 0.48 : 0.82), 0.34]];
     }
 
     // ------------------------------------------------------------------ Bild zum Lied
@@ -291,49 +299,125 @@
             return liste.sort((a, b) => b.g - a.g);          // große hinten
         };
         innen = passend(innen, Math.round(e.dreiecke * 0.6), 0.26);
-        hinten = passend(hinten, e.hintendreiecke ? Math.round(6 + e.dreiecke * 0.28) : 0, 0.22);
+        hinten = passend(hinten, e.hintendreiecke ? Math.min(170, Math.round((6 + e.dreiecke * 0.28) * e.hintendichte / 100)) : 0, 0.22);
     }
-    function dreieckeZeichnen(liste, x, y, b, h, masse, farbe, dt, schub, linie = '') {
-        const gr = e.dreieckgroesse / 100, ende = e.dreieckende / 100;
-        g.lineJoin = 'round';
-        for (const d of liste) {
-            const s = d.g * masse * gr;
-            d.y -= dt * schub * (0.35 + (d.g / 0.26) * 0.4) * masse / h * 0.16;      // große schweben schneller, das gibt Tiefe
-            if (d.y * h + s < 0) Object.assign(d, neu(true, 1), { g: d.g });
-            const mx = x + d.x * b, my = y + d.y * h;
-            // Zum Ende hin ausblenden: oben weich verschwinden statt abgeschnitten werden, unten kurz einblenden.
-            const mitte = (my + s * 0.6 - y) / h;
-            const deckung = klemm(ende > 0 ? mitte / ende : 1, 0, 1) * klemm((1.12 - mitte) / 0.16, 0, 1);
-            if (deckung <= 0.01) continue;
-            g.globalAlpha = deckung * deckung * (3 - 2 * deckung);
-            const form = e.m3 && (e.m3teile === 'formen' || e.m3teile === 'gemischt' && d.t * 13 % 1 < 0.5);
-            if (form) {
-                const namen = M.AUSWAHL[e.m3formen] || M.AUSWAHL.gemischt, pfad = M.PFAD[namen[Math.floor(d.t * 97 % 1 * namen.length)]];
-                const gr2 = s * 0.46, w = d.t * 40 + (d.t < 0.5 ? -1 : 1) * d.y * 2.2, c = Math.cos(w) * gr2, si = Math.sin(w) * gr2, f = farbe[Math.floor(d.t * farbe.length)];
-                g.setTransform(c, si, -si, c, mx, my + s * 0.55);
-                if (e.dreieckart === 'umriss' || e.dreieckart === 'gemischt' && d.t * 7 % 1 < 0.5) {
-                    g.strokeStyle = linie || f;
-                    g.lineWidth = Math.max(1, masse * 0.007 * e.dreiecklinie / 100) / gr2;
-                    g.stroke(pfad);
-                } else { g.fillStyle = f; g.fill(pfad); }
-                g.setTransform(1, 0, 0, 1, 0, 0);
-                continue;
-            }
-            g.beginPath();
-            g.moveTo(mx, my);
-            g.lineTo(mx + s * 0.577, my + s);
-            g.lineTo(mx - s * 0.577, my + s);
-            g.closePath();
-            const f = farbe[Math.floor(d.t * farbe.length)];
-            if (e.dreieckart === 'umriss' || e.dreieckart === 'gemischt' && d.t * 7 % 1 < 0.5) {
-                g.strokeStyle = linie || f;
-                g.lineWidth = Math.max(1, masse * 0.007 * e.dreiecklinie / 100);
-                g.stroke();
-            } else {
-                g.fillStyle = f;
-                g.fill();
-            }
+    /** Dreiecke im Logo und im Hintergrund haben dieselben Regler. Der Hintergrund kann die vom Logo mitbenutzen. */
+    const imLogo = () => ({ muster: e.dreieckmuster, farbe: e.dreieckfarbe, eigen: e.dreieckfarbe2, art: e.dreieckart, linie: e.dreiecklinie, deckung: e.dreieckdeckung / 100, groesse: e.dreieckgroesse / 100, streu: e.dreieckstreu / 50,
+        ecken: e.dreieckecken, spitze: e.dreieckspitze, richtung: e.dreieckrichtung, tempo: e.tempo / 100, dreh: e.dreieckdreh / 100, takt: e.dreiecktakt / 100 });
+    const imHintergrund = () => e.hintenwie === 'gleich' ? imLogo() : { muster: e.hintenmuster, farbe: e.hintenfarbe, eigen: e.hintenfarbe3, art: e.hintenart, linie: e.hintenlinie, deckung: e.hintendeckung / 100, groesse: e.hintengroesse / 100, streu: e.hintenstreu / 50,
+        ecken: e.hintenecken, spitze: e.hintenspitze, richtung: e.hintenrichtung, tempo: e.hintentempo / 100, dreh: e.hintendreh / 100, takt: e.hintentakt / 100 };
+
+    // Dreieck mit Höhe 1 um seinen Schwerpunkt, fertig als Pfad
+    const DX = 0.577, OBEN = -2 / 3, UNTEN = 1 / 3, dreieckPfade = new Map();
+    function dreieckPfad(ecken) {
+        let p = dreieckPfade.get(ecken);
+        if (p) return p;
+        dreieckPfade.set(ecken, p = new Path2D());
+        const q = ecken / 100 * 0.3;
+        p.moveTo(DX / 2, (OBEN + UNTEN) / 2);
+        for (const [x, y, nx, ny] of [[DX, UNTEN, -DX, UNTEN], [-DX, UNTEN, 0, OBEN], [0, OBEN, DX, UNTEN]]) if (q) p.arcTo(x, y, nx, ny, q); else p.lineTo(x, y);
+        p.closePath();
+        return p;
+    }
+    const vieleck = (...p) => { const v = new Path2D(); p.forEach(([x, y], i) => i ? v.lineTo(x, y) : v.moveTo(x, y)); v.closePath(); return v; };
+    const FACETTE = [vieleck([0, OBEN], [0, 0], [-DX, UNTEN]), vieleck([0, OBEN], [DX, UNTEN], [0, 0])];
+    const STREIFEN = (() => {
+        const v = new Path2D();
+        for (let i = 0; i < 5; i++) {
+            const a = i / 5 + 0.02, b = a + 0.12;
+            v.moveTo(-DX * a, OBEN + a); v.lineTo(DX * a, OBEN + a); v.lineTo(DX * b, OBEN + b); v.lineTo(-DX * b, OBEN + b); v.closePath();
         }
+        return v;
+    })();
+    /** Zeichnet eine Form im gewählten Stil. Die Leinwand ist schon so verschoben, dass die Form Höhe 1 (k = Bildpunkte) hat. */
+    function formMalen(pfad, istDreieck, art, f, deckung, strich, k, linie) {
+        const farbe = css(f);
+        g.globalAlpha = deckung;
+        const rand = (breite = 1, c = farbe) => { g.strokeStyle = c; g.lineWidth = strich * breite / k; g.stroke(pfad); };
+        if (art === 'umriss') { rand(1, linie ? css(linie) : farbe); return; }
+        if (art === 'doppelt') {
+            rand();
+            g.scale(0.52, 0.52);
+            rand(1.9);
+            return;
+        }
+        if (art === 'streifen' && istDreieck) { g.fillStyle = farbe; g.fill(STREIFEN); return; }
+        if (art === 'verlauf') {
+            const v = g.createLinearGradient(0, istDreieck ? OBEN : -1, 0, istDreieck ? UNTEN : 1);
+            v.addColorStop(0, farbe);
+            v.addColorStop(1, css(f, 0));
+            g.fillStyle = v;
+            g.fill(pfad);
+            return;
+        }
+        if (art === 'leuchten') { g.globalAlpha = deckung * 0.16; rand(9); g.globalAlpha = deckung * 0.28; rand(4); g.globalAlpha = deckung; }
+        if (art === 'glas') g.globalAlpha = deckung * 0.55;
+        g.fillStyle = farbe;
+        g.fill(pfad);
+        if (art === 'glas') { g.globalAlpha = deckung; rand(1, css(mischen(f, [255, 255, 255], 0.35), f[3] ?? 1)); }
+        if (art === 'facetten' && istDreieck) {
+            const a = f[3] ?? 1;
+            g.fillStyle = `rgba(255,255,255,${0.24 * a})`; g.fill(FACETTE[0]);
+            g.fillStyle = `rgba(0,0,0,${0.24 * a})`; g.fill(FACETTE[1]);
+        }
+    }
+
+    let formUhr = 0;
+    /** farbe(d, x, y): Farbe an dieser Stelle, x und y von der Mitte aus in Radien (radius). schub: Tempo durch die Musik */
+    function dreieckeZeichnen(liste, x, y, b, h, masse, o, { farbe, radius, linie }, dt, schub, ende = e.dreieckende / 100) {
+        g.lineJoin = 'round';
+        const strich = Math.max(1, masse * 0.007 * o.linie / 100), glatt = dreieckPfad(o.art === 'facetten' ? 0 : o.ecken), mx = x + b / 2, my = y + h / 2;
+        const stil = t => o.art === 'gemischt' ? t * 7 % 1 < 0.5 ? 'umriss' : 'solid' : o.art === 'bunt' ? ['solid', 'umriss', 'verlauf', 'facetten', 'streifen', 'doppelt'][Math.floor(t * 71 % 1 * 6)] : o.art;
+        if (o.muster === 'mosaik') { mosaik(x, y, b, h, masse, o, farbe, radius, strich, glatt, stil, ende); return; }
+        const quer = o.richtung === 'links' || o.richtung === 'rechts', aussen = o.richtung === 'aussen', weit = aussen ? Math.hypot(b, h) / 2 : quer ? b : h;
+        const richtung = { hoch: 0, runter: TAU / 2, links: -TAU / 4, rechts: TAU / 4 }[o.richtung] || 0;
+        for (const d of liste) {
+            const mittel = liste === hinten ? 0.176 : 0.208;                          // mittlere Größe, siehe neu()
+            const s0 = Math.max(mittel * 0.2, mittel + (d.g - mittel) * o.streu) * masse * o.groesse;
+            d.y -= dt * schub * o.tempo * (0.35 + (d.g / 0.26) * 0.4) * masse / weit * 0.16;      // große schweben schneller, das gibt Tiefe
+            if (d.y * weit + s0 < 0) Object.assign(d, neu(true, 1), { g: d.g });
+            const lang = d.y * weit + s0 * 2 / 3;                                     // Weg bis zum Ziel
+            // Zum Ende hin ausblenden: weich verschwinden statt abgeschnitten werden, am Anfang kurz einblenden.
+            const mitte = (lang - s0 * 0.067) / weit, deckung = klemm(ende > 0 ? mitte / ende : 1, 0, 1) * klemm((1.12 - mitte) / 0.16, 0, 1);
+            if (deckung <= 0.01) continue;
+            let cx, cy, w = richtung;
+            if (aussen) { w = d.x * TAU; const a = weit - lang; cx = mx + Math.sin(w) * a; cy = my - Math.cos(w) * a; }
+            else if (quer) { cx = o.richtung === 'links' ? x + lang : x + b - lang; cy = y + d.x * h; }
+            else { cx = x + d.x * b; cy = o.richtung === 'runter' ? y + h - lang : y + lang; }
+            const s = s0 * (1 + fade.schlag * 0.4 * o.takt) * (aussen ? klemm(1.15 - lang / weit, 0.15, 1) : 1);
+            const winkel = (o.spitze === 'unten' || o.spitze === 'gemischt' && d.t * 17 % 1 < 0.5 ? TAU / 2 : o.spitze === 'flug' ? w : 0) + formUhr * o.dreh * (d.t < 0.5 ? -1 : 1) * (0.4 + d.t);
+            const form = e.m3 && (e.m3teile === 'formen' || e.m3teile === 'gemischt' && d.t * 13 % 1 < 0.5);
+            let pfad = glatt, k = s;
+            if (form) {
+                const namen = M.AUSWAHL[e.m3formen] || M.AUSWAHL.gemischt;
+                pfad = M.PFAD[namen[Math.floor(d.t * 97 % 1 * namen.length)]];
+                k = s * 0.46;
+                cy -= s * 0.117;
+            }
+            const dreh = form ? winkel + d.t * 40 + (d.t < 0.5 ? -1 : 1) * d.y * 2.2 : winkel, c = Math.cos(dreh) * k, si = Math.sin(dreh) * k;
+            g.setTransform(c, si, -si, c, cx, cy);
+            formMalen(pfad, !form, stil(d.t), farbe(d.t, (cx - mx) / radius, (cy - my) / radius), deckung * deckung * (3 - 2 * deckung) * o.deckung, strich, k, linie);
+        }
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.globalAlpha = 1;
+    }
+    /** Lückenlose Wand aus Dreiecken: Jedes schimmert für sich, und mit dem Beat läuft eine Welle von der Mitte nach außen. */
+    function mosaik(x, y, b, h, masse, o, farbe, radius, strich, pfad, stil, ende) {
+        let s = Math.max(4, masse * 0.13 * o.groesse);
+        s = Math.max(s, Math.sqrt(b * h / (520 * DX)));                               // höchstens etwa 520 Stück
+        const a = s * DX, mx = x + b / 2, my = y + h / 2, n = Math.ceil(b / 2 / a) + 1, zeilen = Math.ceil(h / 2 / s) + 1, seit = (performance.now() - takt.um) / 1000;
+        for (let j = -zeilen; j < zeilen; j++) for (let i = -n; i <= n; i++) {
+            const auf = (i + j) & 1 ? -1 : 1, cx = mx + i * a, cy = my + (j + 0.5) * s + auf * s / 6, t = E.zufall(i + 500, j + 500, 3);
+            const hin = o.richtung === 'runter' ? 1 - (cy - y) / h : o.richtung === 'links' ? (cx - x) / b : o.richtung === 'rechts' ? 1 - (cx - x) / b : o.richtung === 'aussen' ? 1 - Math.hypot(cx - mx, cy - my) / Math.hypot(b, h) * 2 : (cy - y) / h;
+            const rand = ende > 0 ? klemm(hin / ende, 0, 1) : 1;
+            if (rand <= 0.01) continue;
+            const weg = Math.hypot(cx - mx, cy - my) / Math.hypot(b, h) * 2, welle = o.takt * Math.exp(-(((seit * 1.6 - weg) * 6) ** 2)) * fade.stark;
+            const schimmer = 0.5 + 0.5 * Math.sin(t * 60 + formUhr * o.tempo * (0.7 + t * 1.6));
+            const k = s * (1 - welle * 0.35) * (1.01 - (o.streu * 0.12) * t * (o.art === 'solid' ? 0 : 1)), w = formUhr * o.dreh * (t < 0.5 ? -1 : 1) * (0.4 + t), c = Math.cos(w) * k, si = Math.sin(w) * k;
+            g.setTransform(c, si, -si * auf, c * auf, cx, cy);
+            formMalen(pfad, true, stil(t), farbe(t, (cx - mx) / radius, (cy - my) / radius), rand * o.deckung * klemm(0.3 + schimmer * 0.7 + welle, 0, 1), strich, k);
+        }
+        g.setTransform(1, 0, 0, 1, 0, 0);
         g.globalAlpha = 1;
     }
 
@@ -640,6 +724,137 @@
         g.globalAlpha = 1;
     }
 
+    // ------------------------------------------------------------------ Logo-Farbe und Ausblenden
+
+    const SCHWARZ = [0, 0, 0], WEISS = [255, 255, 255];
+    const istVerlauf = art => art === 'linear' || art === 'radial' || art === 'kegel', logoVerlauf = () => istVerlauf(e.logoart);
+    let verlaufUhr = 0, hintenUhr = 0;
+    /** Womit das Logo gefüllt ist: { art, farben, winkel }, dazu fertige Farbstufen für die Dreiecke, wenn alles „passend“ ist */
+    function logoFuellung() {
+        if (e.logoart === 'passend') return { art: 'flach', farben: [F.logoTief], winkel: 0, stufen: F.stufen };
+        if (e.logoart === 'flach') return { art: 'flach', farben: [weRgb(e.logofarbe1)], winkel: 0 };
+        const farben = e.logofarben === 'eigen' ? [e.logofarbe1, e.logofarbe2, ...(e.logodrei ? [e.logofarbe3] : [])].map(weRgb) : E.FARBEN[e.logofarben] || [mischen(F.logo, F.hell, 0.45), F.logo, F.logoTief];
+        return { art: e.logoart, farben, winkel: e.logowinkel * Math.PI / 180 + verlaufUhr };
+    }
+    /** Füllung vom Hintergrund, abgedunkelt. null = aus */
+    function hintenFuellung() {
+        if (e.hintenfuellung === 'aus') return null;
+        const q = e.hintenfuellung === 'logo' ? logoFuellung() : {
+            art: e.hintenfuellart, winkel: e.hintenwinkel * Math.PI / 180 + hintenUhr,
+            farben: e.hintenfuellart === 'flach' ? [weRgb(e.hintenfarbe1)] : e.hintenfarben === 'eigen' ? [e.hintenfarbe1, e.hintenfarbe2].map(weRgb) : E.FARBEN[e.hintenfarben] || [mischen(F.logo, F.hell, 0.45), F.logo, F.logoTief]
+        };
+        const dunkel = c => mischen(c, SCHWARZ, e.hintendunkel / 100);
+        return { ...q, farben: q.farben.map(dunkel), stufen: q.stufen?.map(dunkel) };
+    }
+    const fuellFarbe = (q, x, y, r) => istVerlauf(q.art) ? E.verlauf(g, q.art, x, y, r, q.farben, q.winkel) : css(q.farben[0]);
+    /** Farbe je Dreieck. „farbe“: dieselbe wie die Füllung an dieser Stelle, nur etwas heller oder dunkler. */
+    function dreieckFarbe(o, q) {
+        const k = e.logokontrast / 100, aus = (liste, t) => liste[Math.floor(t * liste.length)];
+        const HELL = [[...WEISS, 0.28 * k], [...SCHWARZ, 0.4 * k], [...WEISS, 0.5 * k], [...SCHWARZ, 0.22 * k]];
+        const toenen = (c, t) => { const v = aus([0.44, -0.5, 0.8, -0.26], t) * k; if (v < 0) return mischen(c, SCHWARZ, -v);
+            const voll = 255 / Math.max(...c, 1);                                     // erst kräftiger, dann nur wenig Weiß: so bleibt der Farbton
+            return mischen(mischen(c, c.map(x => x * voll), v), WEISS, v * 0.42);
+        };
+        if (o.farbe === 'hell') return t => aus(HELL, t);
+        if (o.farbe === 'eigen') { const c = weRgb(o.eigen); return t => toenen(c, t); }
+        if (o.farbe === 'bunt') { const l = q.farben.length > 1 ? q.farben : F.bunt.concat(F.stufen); return t => aus(l, t * 31 % 1); }
+        if (q.stufen) return t => aus(q.stufen, t);
+        return (t, x, y) => toenen(E.farbeBei(q.art, q.farben, q.winkel, x, y), t);
+    }
+
+    const flaechen = {};
+    function flaeche(name, b, h) {
+        const c = flaechen[name] ||= document.createElement('canvas').getContext('2d');
+        if (c.canvas.width !== b || c.canvas.height !== h) { c.canvas.width = b; c.canvas.height = h; } else c.clearRect(0, 0, b, h);
+        return c;
+    }
+    /** Zeichnet erst auf eine eigene Fläche (b × h), blendet sie mit der Maske aus und legt sie dann ins Bild (ziel: x, y, Breite, Höhe).
+     *  klein = [Spalten, Zeilen]: „malen“ zeichnet so grob, das gibt Pixel. „vorher“ zeichnet immer fein. */
+    function ebene(name, b, h, ziel, { klein, maske, vorher, malen, nachher }) {
+        const c = flaeche(name, b, h);
+        g = c;
+        try {
+            if (vorher) vorher();
+            if (klein) {
+                g = flaeche(`${name}-klein`, ...klein);
+                malen(...klein);
+                g = c;
+                g.imageSmoothingEnabled = false;
+                g.drawImage(flaechen[`${name}-klein`].canvas, 0, 0, b, h);
+            } else malen(b, h);
+            if (nachher) nachher();
+            if (maske) {
+                g.globalCompositeOperation = 'destination-in';
+                g.imageSmoothingEnabled = !E.hart(e.fadeart);
+                g.drawImage(maske, 0, 0, b, h);
+            }
+            g.globalCompositeOperation = 'source-over';
+        } finally { g = haupt; }
+        g.drawImage(c.canvas, ...ziel);
+    }
+
+    const fade = { pegel: 0, saat: 0, um: 0, schlag: 0, stark: 0 };
+    /** Kante folgt der Musik in Stufen, so reichen wenige fertige Masken. */
+    function fadeRechnen(jetzt, schlag) {
+        fade.schlag = schlag;
+        fade.stark = takt.spielt ? takt.erster ? 1 : 0.7 : 0.35;
+        fade.pegel = Math.round(klemm(musik.laut * 0.7 + schlag * 0.6, 0, 1) * 6) / 6 * e.fademusik / 100;
+        if (e.fadeflimmern && takt.nr !== fade.nr && jetzt - fade.um > 334) { fade.nr = takt.nr; fade.um = jetzt; fade.saat = (fade.saat + 1) % 997; }      // wie beim Blitz: höchstens 3-mal pro Sekunde
+    }
+    /** fein: wie viele Bildpunkte der Fläche auf einen des Bildschirms kommen */
+    const kaestchen = (b, h, fein = 1) => { const z = Math.max(2, e.fadezelle * Math.min(B, H) / 1080) * fein; return [Math.max(1, Math.round(b / z)), Math.max(1, Math.round(h / z))]; };
+    /** weg(x, y): 0 am ausgeblendeten Ende, 1 am anderen */
+    function fadeMaske(platz, b, h, weg, zusatz = '', pegel = fade.pegel, fein = 1) {
+        const [spalten, zeilen] = e.fadeart === 'verlauf' ? [64, 64] : kaestchen(b, h, fein), saat = e.fadeflimmern ? fade.saat : 0;
+        const lang = Math.max(0.01, e.fadelaenge / 100 * (1 - 0.65 * pegel));
+        return E.maske(platz, `${e.fadeart}|${b}|${h}|${spalten}|${zeilen}|${e.fadelaenge}|${e.fademusik}|${zusatz}`, `${pegel}|${saat}`,
+            { art: e.fadeart, breite: b, hoehe: h, spalten, zeilen, saat, deckung: (x, y) => E.weich(weg(x, y) / lang) });
+    }
+    const maskiert = wo => e.fadeart !== 'einzeln' && wo;
+    const richtung = () => E.RICHTUNG[e.faderichtung] || E.RICHTUNG.oben;
+
+    function hintenZeichnen(klein, dt, schub) {
+        const x = -maus.x * e.maus / 100 * B * 0.015, mitMaske = maskiert(e.fadehinten), q = hintenFuellung(), o = imHintergrund(), ganz = q && mitMaske && e.fadehintenfuellung;
+        const fuellen = (b, h) => { g.globalAlpha = e.hintenstaerke / 100; g.fillStyle = fuellFarbe(q, b / 2, h / 2, Math.hypot(b, h) / 2); g.fillRect(0, 0, b, h); g.globalAlpha = 1; };
+        if (q && !ganz) fuellen(B, H);
+        if (!e.hintendreiecke && !ganz) return;
+        // Ohne Füllung sind die Dreiecke blass wie bisher, mit Füllung haben sie deren Farben.
+        const farbe = q || o.farbe !== 'farbe' ? dreieckFarbe(o, q || logoFuellung()) : t => F.hinten[Math.floor(t * F.hinten.length)], linie = !q && o.farbe === 'farbe' ? [...F.hell, 0.28] : null;
+        const malen = (b, h) => { if (e.hintendreiecke) dreieckeZeichnen(hinten, x * b / B, 0, b, h, klein * b / B, o, { farbe, linie, radius: Math.hypot(b, h) / 2 }, dt, schub, mitMaske ? 0 : undefined); };
+        if (!mitMaske && !e.pixeldreiecke) { malen(B, H); return; }
+        // Der ganze Bildschirm: hier bleibt die Kante stehen, sonst müsste ständig eine große Maske neu berechnet werden.
+        // Halbe Auflösung reicht für die Dreiecke hinten und kostet schwache Grafikkarten nur ein Viertel.
+        const b = Math.ceil(B / 2), h = Math.ceil(H / 2);
+        ebene('hinten', b, h, [0, 0, B, H], { klein: e.pixeldreiecke && kaestchen(b, h, 0.5), maske: mitMaske && fadeMaske('hinten', b, h, richtung(), e.faderichtung, 0, 0.5), malen, vorher: ganz && (() => fuellen(b, h)) });
+    }
+
+    /** Fläche und Dreiecke im Logo. R = halbe Kantenlänge des Quadrats um die Form, fest = dasselbe ohne Puls */
+    function logoFuellen(mx, my, r, R, fest, dt, schub) {
+        const mitMaske = maskiert(e.fadelogo), ganz = mitMaske && e.fadefuellung, q = logoFuellung(), o = imLogo(), farbe = dreieckFarbe(o, q);
+        if (!ganz) { g.fillStyle = fuellFarbe(q, mx, my, r); g.fill(); }
+        g.clip();
+        const malen = (b, h) => e.dreiecke && dreieckeZeichnen(innen, 0, 0, b, h, b, o, { farbe, radius: b / 2 * r / R }, dt, schub, mitMaske ? 0 : undefined);
+        if (!mitMaske && !e.pixeldreiecke) { if (e.dreiecke) dreieckeZeichnen(innen, mx - R, my - R, R * 2, R * 2, R * 2, o, { farbe, radius: r }, dt, schub); return; }
+        const b = Math.max(2, Math.ceil(fest * 2.2));
+        ebene('logo', b, b, [mx - R, my - R, R * 2, R * 2], {
+            klein: e.pixeldreiecke && kaestchen(b, b), malen, maske: mitMaske && fadeMaske('logo', b, b, richtung(), e.faderichtung),
+            vorher: ganz && (() => { g.fillStyle = fuellFarbe(q, b / 2, b / 2, b / 2 * r / R); g.fillRect(0, 0, b, b); })
+        });
+    }
+
+    function balkenEbene(mx, my, r, voll, dt, jetzt) {
+        const ring = e.m3 && e.m3balken === 'welle', bunt = e.balkenfarbe === 'logo' && logoVerlauf(), mitMaske = maskiert(e.fadebalken) && !ring;
+        if (e.balkenart === 'aus' || !bunt && !mitMaske) { balkenZeichnen(mx, my, r, dt, jetzt); return; }
+        const fein = voll > 130 ? 0.66 : 1, fest = voll * fein;      // große Flächen etwas gröber, spart viel Grafikleistung
+        const m3 = e.m3 && e.m3balken !== 'normal', von = m3 ? 1.1 : 0.96, lang = (m3 ? 0.95 : 1.05) * e.balken / 100;
+        const halb = Math.min(fest * (e.m3 ? 1.75 : 1.1) + fest * lang * 1.3, Math.max(B, H) * 0.75 * fein), b = Math.max(2, Math.ceil(halb) * 2), k = r / fest;
+        ebene('balken', b, b, [mx - b / 2 * k, my - b / 2 * k, b * k, b * k], {
+            malen: () => balkenZeichnen(b / 2, b / 2, fest, dt, jetzt),
+            nachher: bunt && (() => { g.globalCompositeOperation = 'source-in'; const q = logoFuellung(); q.farben = q.farben.map(f => mischen(f, WEISS, 0.25)); g.fillStyle = fuellFarbe(q, b / 2, b / 2, fest * (1 + lang * 0.8)); g.fillRect(0, 0, b, b); g.globalCompositeOperation = 'source-over'; }),
+            maske: mitMaske && fadeMaske('balken', b, b, (x, y) => 1 - (Math.hypot(x - 0.5, y - 0.5) * b / fest - von) / Math.max(0.1, lang), `${fest}|${von}|${lang}`, fade.pegel, fein)
+        });
+    }
+
     let zuletzt = 0;
     function bild(jetzt) {
         requestAnimationFrame(bild);
@@ -664,11 +879,19 @@
         const mx = B / 2 - maus.x * e.maus / 100 * B * 0.03, my = H * (0.5 - hoch * 0.085) - maus.y * e.maus / 100 * H * 0.03;
         if (e.m3) logoRechnen(dt, schlag);
         if (e.m3 && e.m3modus === 'zeit' && istDunkel() !== warDunkel) farbenSetzen();
-        const schub = e.tempo / 100 * (1 + musik.laut * 4 + schlag * 3 + (takt.kiai ? 1.5 : 0));
+        const schub = (1 + musik.laut * 4 + schlag * 3 + (takt.kiai ? 1.5 : 0));
 
-        g.drawImage(grund(), 0, 0, B, H);
-        bildZeichnen(jetzt, schlag);
-        if (hinten.length) dreieckeZeichnen(hinten, -maus.x * e.maus / 100 * B * 0.015, 0, B, H, klein, F.hinten, dt, schub * 0.7, css(F.hell, 0.28));
+        // Eine deckende Füllung verdeckt Verlauf und Bild: dann gar nicht erst zeichnen
+        if (e.hintenfuellung === 'aus' || e.hintenstaerke < 100 || maskiert(e.fadehinten) && e.fadehintenfuellung) {
+            g.drawImage(grund(), 0, 0, B, H);
+            bildZeichnen(jetzt, schlag);
+        }
+        fadeRechnen(jetzt, schlag);
+        const dreher = dt * (0.4 + musik.laut * 1.2 + schlag * 1.5) / 100;
+        verlaufUhr = (verlaufUhr + dreher * e.logodrehen) % TAU;
+        hintenUhr = (hintenUhr + dreher * e.hintendrehen) % TAU;
+        formUhr += dt * (0.6 + musik.laut + schlag);
+        if (hinten.length || e.hintenfuellung !== 'aus') hintenZeichnen(klein, dt, schub * 0.7);
 
         const blitzAlter = (jetzt - blitzUm) / 1000, blitz = blitzAlter < 0.6 ? Math.exp(-blitzAlter * 8) * e.blitz / 100 : 0;
         if (blitz > 0.01 && e.seiten) seitenBlitz(blitz * 0.55);
@@ -678,7 +901,8 @@
             logoPfad(mx, my, r * 1.14, -2 * lf.w);
             g.fill();
         }
-        balkenZeichnen(mx, my, r, dt, jetzt);
+        const fest = klein * 0.2 * e.groesse / 100;      // Radius ohne Puls: So bleiben Masken und Flächen gleich groß
+        balkenEbene(mx, my, r, fest, dt, jetzt);
 
         for (let i = wellen.length - 1; i >= 0; i--) {
             const w = wellen[i], a = (jetzt - w.um) / 900;
@@ -692,11 +916,8 @@
         // Logo: Scheibe, Dreiecke darin, Blitz, weißer Rand
         g.save();
         logoPfad(mx, my, r);
-        g.fillStyle = css(F.logoTief);
-        g.fill();
-        g.clip();
-        const R = e.m3 ? r * 1.25 : r;               // Zacken ragen über den Kreis hinaus
-        dreieckeZeichnen(innen, mx - R, my - R, R * 2, R * 2, R * 2, F.stufen, dt, schub);
+        const zacken = e.m3 ? 1.25 : 1, R = r * zacken;      // Zacken ragen über den Kreis hinaus
+        logoFuellen(mx, my, r, R, fest * zacken, dt, schub);
         if (blitz > 0.01) { g.fillStyle = `rgba(255,255,255,${Math.min(0.85, blitz)})`; g.fillRect(mx - R, my - R, R * 2, R * 2); }
         g.restore();
         if (!e.m3 || e.m3rand !== 'keiner') {
